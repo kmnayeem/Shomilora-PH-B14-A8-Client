@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useEffect, useState } from "react";
@@ -16,10 +17,12 @@ const CommunityGallery = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [reloadKey, setReloadKey] = useState(0);
+    const [showAll, setShowAll] = useState(false);
 
     const handleRetry = () => {
         setLoading(true);
         setError("");
+        setShowAll(false);
         setReloadKey((prev) => prev + 1);
     };
 
@@ -46,6 +49,7 @@ const CommunityGallery = () => {
                 }
 
                 const today = getTodayDateString();
+
                 const completed = (data as IEvent[])
                     .filter((event) => {
                         const date = normalizeEventDate(event.date);
@@ -55,15 +59,16 @@ const CommunityGallery = () => {
                         normalizeEventDate(b.date).localeCompare(
                             normalizeEventDate(a.date)
                         )
-                    )
-                    .slice(0, 6);
+                    );
 
                 if (!cancelled) {
                     setPastEvents(completed);
                     setError("");
+                    setShowAll(false);
                 }
             } catch (err) {
                 console.error("Failed to fetch past events:", err);
+
                 if (!cancelled) {
                     setError(
                         err instanceof Error
@@ -88,6 +93,8 @@ const CommunityGallery = () => {
     return (
         <section className="w-full bg-background px-4 py-14 transition-colors duration-300 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
             <div className="mx-auto w-full max-w-7xl">
+
+                {/* Section Heading */}
                 <div className="mx-auto mb-10 max-w-2xl text-center">
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-xs font-bold uppercase tracking-[1.5px] text-primary">
                         <Camera className="h-3.5 w-3.5 text-accent" />
@@ -117,6 +124,7 @@ const CommunityGallery = () => {
                                 className="flex h-[380px] animate-pulse flex-col overflow-hidden rounded-2xl border border-border bg-card"
                             >
                                 <div className="h-48 w-full bg-secondary" />
+
                                 <div className="flex flex-1 flex-col p-5">
                                     <div className="mb-3 h-3.5 w-24 rounded bg-secondary" />
                                     <div className="mb-2 h-5 w-4/5 rounded bg-secondary" />
@@ -175,17 +183,43 @@ const CommunityGallery = () => {
 
                 {/* Past Events Grid */}
                 {!loading && !error && pastEvents.length > 0 && (
-                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                        {pastEvents.map((event) => {
-                            const eventId = getEventId(event);
-                            return (
-                                <EventCard
-                                    key={eventId || `${event.title}-${event.date}`}
-                                    event={event}
-                                />
-                            );
-                        })}
-                    </div>
+                    <>
+                        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                            {pastEvents
+                                .slice(0, showAll ? pastEvents.length : 6)
+                                .map((event) => {
+                                    const eventId = getEventId(event);
+
+                                    return (
+                                        <EventCard
+                                            key={
+                                                eventId ||
+                                                `${event.title}-${event.date}`
+                                            }
+                                            event={event}
+                                        />
+                                    );
+                                })}
+                        </div>
+
+                        {/* See All / Show Less Button */}
+                        {pastEvents.length > 6 && (
+                            <div className="mt-10 flex justify-center">
+                                <button
+                                    type="button"
+                                    onClick={() =>
+                                        setShowAll((prev) => !prev)
+                                    }
+                                    aria-expanded={showAll}
+                                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-7 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90 dark:text-[#101B17]"
+                                >
+                                    {showAll
+                                        ? "Show Less"
+                                        : "See All Past Events"}
+                                </button>
+                            </div>
+                        )}
+                    </>
                 )}
             </div>
         </section>

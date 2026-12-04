@@ -76,7 +76,7 @@ const EventFilterBar = ({
                         type="text"
                         value={searchQuery}
                         onChange={(e) => onSearchChange(e.target.value)}
-                        placeholder="Search events or areas..."
+                        placeholder="Search name or area..."
                         aria-label="Search events or areas"
                         className="h-full w-full bg-transparent pl-2.5 pr-2 text-sm text-heading outline-none placeholder:text-foreground/60"
                     />

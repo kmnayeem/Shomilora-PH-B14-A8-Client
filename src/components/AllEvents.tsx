@@ -24,9 +24,10 @@ import {
 
 interface AllEventsProps {
     categorySlug?: string;
+    isHomePage?: boolean;
 }
 
-const AllEvents = ({ categorySlug }: AllEventsProps) => {
+const AllEvents = ({ categorySlug, isHomePage = false }: AllEventsProps) => {
     const { data: session } = useSession();
     const userEmail = session?.user?.email?.toLowerCase() || "";
 
@@ -39,7 +40,6 @@ const AllEvents = ({ categorySlug }: AllEventsProps) => {
         categorySlug || "all"
     );
     const [searchQuery, setSearchQuery] = useState("");
-    const [showAll, setShowAll] = useState(false);
     const [isDesktop, setIsDesktop] = useState(true);
 
     // Sync responsive initial limit (9 on desktop/laptop, 6 on mobile)
@@ -125,18 +125,15 @@ const AllEvents = ({ categorySlug }: AllEventsProps) => {
 
     const handleCategoryChange = (category: string) => {
         setSelectedCategory(category);
-        setShowAll(false);
     };
 
     const handleSearchChange = (query: string) => {
         setSearchQuery(query);
-        setShowAll(false);
     };
 
     const handleResetFilters = () => {
         setSelectedCategory("all");
         setSearchQuery("");
-        setShowAll(false);
     };
 
     const activeCategory =
@@ -149,10 +146,10 @@ const AllEvents = ({ categorySlug }: AllEventsProps) => {
     );
 
     const initialLimit = isDesktop ? 9 : 6;
-    const visibleEvents = showAll
-        ? filteredEvents
-        : filteredEvents.slice(0, initialLimit);
-    const hasMoreEvents = !showAll && filteredEvents.length > initialLimit;
+    const visibleEvents = isHomePage
+        ? filteredEvents.slice(0, initialLimit)
+        : filteredEvents;
+    const hasMoreEvents = isHomePage && filteredEvents.length > initialLimit;
 
     const headingTitle = activeCategory
         ? `Upcoming ${activeCategory.name} Events`
@@ -325,14 +322,13 @@ const AllEvents = ({ categorySlug }: AllEventsProps) => {
 
                         {hasMoreEvents && (
                             <div className="mt-10 text-center">
-                                <button
-                                    type="button"
-                                    onClick={() => setShowAll(true)}
+                                <Link
+                                    href="/events"
                                     className="inline-flex items-center gap-2 rounded-xl border border-border bg-secondary px-6 py-3 text-sm font-semibold text-primary transition hover:bg-primary hover:text-white dark:hover:text-[#090909]"
                                 >
                                     View All Events
                                     <ArrowRight className="h-4 w-4" />
-                                </button>
+                                </Link>
                             </div>
                         )}
                     </>

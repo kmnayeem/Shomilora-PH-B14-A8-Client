@@ -53,7 +53,10 @@ export default function Navbar() {
             <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
 
                 {/* Logo */}
-                <Link href="/" className="flex items-center gap-2">
+                <Link
+                    href="/"
+                    className="flex cursor-pointer items-center gap-2 transition hover:opacity-90"
+                >
 
                     <Image
                         src={logo}
