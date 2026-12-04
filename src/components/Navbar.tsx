@@ -1,6 +1,7 @@
 
 "use client";
 
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -25,13 +26,11 @@ import toast from "react-hot-toast";
 
 import logo from "@/assets/Shomilora_Logo.png";
 
-export default function Navbar() {
+function NavbarContent() {
     const router = useRouter();
     const pathname = usePathname();
 
     const { data, isPending } = useSession();
-
-    // Global Theme
     const { dark, toggleTheme } = useTheme();
 
     // Logout
@@ -49,15 +48,12 @@ export default function Navbar() {
 
     return (
         <header className="sticky top-0 z-50 border-b border-border bg-card/95 shadow-sm backdrop-blur transition-colors duration-300">
-
             <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
-
                 {/* Logo */}
                 <Link
                     href="/"
                     className="flex cursor-pointer items-center gap-2 transition hover:opacity-90"
                 >
-
                     <Image
                         src={logo}
                         alt="Shomilora"
@@ -72,7 +68,6 @@ export default function Navbar() {
                             Shomilora
                         </h1>
                     </div>
-
                 </Link>
 
                 {/* Upcoming Events */}
@@ -92,9 +87,9 @@ export default function Navbar() {
 
                 {/* Right Side */}
                 <div className="flex items-center gap-2">
-
                     {/* Theme Toggle */}
                     <button
+                        type="button"
                         onClick={toggleTheme}
                         aria-label="Toggle theme"
                         className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-secondary/60 text-primary transition hover:bg-secondary dark:text-accent"
@@ -108,22 +103,21 @@ export default function Navbar() {
 
                     {/* Authentication */}
                     {isPending ? (
-
-                        <div className="h-5 w-5 animate-spin rounded-full border-2 border-border border-t-primary" />
-
+                        <div
+                            role="status"
+                            aria-label="Loading user session"
+                            className="h-5 w-5 animate-spin rounded-full border-2 border-border border-t-primary"
+                        />
                     ) : data?.user ? (
-
                         <Dropdown>
-
                             {/* Profile Avatar */}
                             <Dropdown.Trigger>
                                 <button
+                                    type="button"
                                     aria-label="Open profile menu"
                                     className="flex h-9 items-center gap-2 rounded-full transition hover:bg-secondary"
                                 >
-
                                     <Avatar className="h-9 w-9">
-
                                         {data.user.image && (
                                             <Avatar.Image
                                                 src={data.user.image}
@@ -134,17 +128,13 @@ export default function Navbar() {
                                         <Avatar.Fallback>
                                             {data.user.name?.charAt(0) || "U"}
                                         </Avatar.Fallback>
-
                                     </Avatar>
-
                                 </button>
                             </Dropdown.Trigger>
 
                             <Dropdown.Popover className="w-64 border border-border bg-card shadow-lg">
-
                                 {/* User Information */}
                                 <div className="border-b border-border px-4 py-3">
-
                                     <p className="truncate text-sm font-bold text-heading">
                                         {data.user.name}
                                     </p>
@@ -152,13 +142,11 @@ export default function Navbar() {
                                     <p className="truncate text-xs text-foreground">
                                         {data.user.email}
                                     </p>
-
                                 </div>
 
                                 {/* Dropdown Menu */}
                                 <Dropdown.Menu
                                     onAction={(key) => {
-
                                         if (key === "create") {
                                             router.push("/add-events");
                                         }
@@ -174,10 +162,8 @@ export default function Navbar() {
                                         if (key === "logout") {
                                             handleLogout();
                                         }
-
                                     }}
                                 >
-
                                     {/* Create Event */}
                                     <Dropdown.Item
                                         id="create"
@@ -222,15 +208,10 @@ export default function Navbar() {
                                         <LogOut size={17} />
                                         Logout
                                     </Dropdown.Item>
-
                                 </Dropdown.Menu>
-
                             </Dropdown.Popover>
-
                         </Dropdown>
-
                     ) : (
-
                         <Link
                             href="/signin"
                             className="flex h-9 items-center gap-1.5 rounded-xl bg-primary px-3 text-xs font-semibold text-white transition hover:opacity-90 dark:text-[#101B17] sm:px-4"
@@ -238,12 +219,28 @@ export default function Navbar() {
                             <LogIn size={15} />
                             Login
                         </Link>
-
                     )}
-
                 </div>
-
             </nav>
         </header>
+    );
+}
+
+export default function Navbar() {
+    return (
+        <Suspense
+            fallback={
+                <header className="sticky top-0 z-50 h-16 border-b border-border bg-card/95">
+                    <nav className="mx-auto flex h-16 max-w-7xl items-center px-4 sm:px-6">
+                        <div
+                            aria-hidden="true"
+                            className="h-8 w-32 animate-pulse rounded-lg bg-secondary"
+                        />
+                    </nav>
+                </header>
+            }
+        >
+            <NavbarContent />
+        </Suspense>
     );
 }

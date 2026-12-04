@@ -66,30 +66,14 @@ const AllEvents = ({ categorySlug, isHomePage = false }: AllEventsProps) => {
         setReloadKey((prev) => prev + 1);
     }, []);
 
-    // Fetch Events with JWT Authentication
+    // Fetch Upcoming Events (public endpoint)
     useEffect(() => {
         let cancelled = false;
 
         async function loadEvents() {
             try {
-                // Wait until Better Auth session is loaded
-                if (isPending) return;
-
-                // Get JWT token
-                const token = await getTokenFromClient();
-
-                if (!token) {
-                    throw new Error(
-                        "Authentication required. Please login first."
-                    );
-                }
-
-                // Send JWT token to backend
-                const res = await fetch(`${API_URL}/events`, {
+                const res = await fetch(`${API_URL}/upcoming-events`, {
                     method: "GET",
-                    headers: {
-                        Authorization: `Bearer ${token}`,
-                    },
                     cache: "no-store",
                 });
 

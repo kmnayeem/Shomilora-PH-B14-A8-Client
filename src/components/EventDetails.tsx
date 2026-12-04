@@ -28,8 +28,10 @@ import {
     findEventType,
     formatEventDate,
     getEventId,
+    getTodayDateString,
     hasUserJoined,
     isUpcomingEvent,
+    normalizeEventDate,
 } from "@/types/type";
 
 interface EventDetailsProps {
@@ -129,6 +131,8 @@ const EventDetails = ({ eventId }: EventDetailsProps) => {
         Boolean(event?.email) &&
         event!.email.trim().toLowerCase() === userEmail.trim();
     const alreadyJoined = Boolean(event && hasUserJoined(event, userEmail));
+    const eventDate = normalizeEventDate(event?.date);
+    const isCompleted = Boolean(eventDate && eventDate < getTodayDateString());
     const joinedCount = Array.isArray(event?.joinedUsers)
         ? event.joinedUsers.length
         : 0;
@@ -138,6 +142,11 @@ const EventDetails = ({ eventId }: EventDetailsProps) => {
 
         if (!user?.email) {
             router.push("/signin?error=auth_required");
+            return;
+        }
+
+        if (isCompleted) {
+            toast.error("Completed events cannot be joined.");
             return;
         }
 
@@ -526,7 +535,12 @@ const EventDetails = ({ eventId }: EventDetailsProps) => {
 
                         {/* Join Event Action */}
                         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-secondary/45 p-4">
-                            {isOwner ? (
+                            {isCompleted ? (
+                                <p className="text-sm font-medium text-foreground">
+                                    This event has already been completed and is
+                                    no longer open for joining.
+                                </p>
+                            ) : isOwner ? (
                                 <p className="text-sm font-medium text-foreground">
                                     You are the organizer of this event. Use the
                                     Edit or Delete buttons above to manage it.

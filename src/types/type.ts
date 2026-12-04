@@ -98,8 +98,7 @@ export function hasUserJoined(event: IEvent, userEmail?: string) {
 
 
 
-export const API_URL =
-  process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:8000";
+export const API_URL = `${process.env.NEXT_PUBLIC_API_URL}`;
 
 // Find Event Type
 export function findEventType(value?: string) {
