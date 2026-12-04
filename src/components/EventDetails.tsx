@@ -117,7 +117,7 @@ const EventDetails = ({ eventId }: EventDetailsProps) => {
         !sessionPending &&
         Boolean(userEmail) &&
         Boolean(event?.email) &&
-        event!.email.toLowerCase() === userEmail;
+        event!.email.trim().toLowerCase() === userEmail.trim();
     const alreadyJoined = Boolean(event && hasUserJoined(event, userEmail));
     const joinedCount = Array.isArray(event?.joinedUsers)
         ? event.joinedUsers.length
@@ -217,7 +217,18 @@ const EventDetails = ({ eventId }: EventDetailsProps) => {
                 prev
                     ? {
                           ...prev,
-                          joinedUsers: result.joinedUsers || [],
+                          joinedUsers:
+                              result.joinedUsers ||
+                              (prev.joinedUsers || []).filter((item) => {
+                                  const itemEmail =
+                                      typeof item === "string"
+                                          ? item
+                                          : item.email;
+                                  return (
+                                      (itemEmail || "").trim().toLowerCase() !==
+                                      user.email.trim().toLowerCase()
+                                  );
+                              }),
                       }
                     : prev
             );

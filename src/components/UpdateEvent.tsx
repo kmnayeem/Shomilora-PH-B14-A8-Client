@@ -146,7 +146,7 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
     const isOwner =
         Boolean(user?.email) &&
         Boolean(event?.email) &&
-        user!.email.toLowerCase() === event!.email.toLowerCase();
+        user!.email.trim().toLowerCase() === event!.email.trim().toLowerCase();
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -212,6 +212,7 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
                 location: trimmedLocation,
                 thumbnail: trimmedThumbnail,
                 description: trimmedDescription,
+                email: user.email,
             };
 
             const res = await fetch(`${API_URL}/events/${resolvedId}`, {
