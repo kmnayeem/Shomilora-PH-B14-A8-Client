@@ -11,37 +11,52 @@ import {
     Plus,
 } from "lucide-react";
 import EventCard from "@/components/EventCard";
+import EventFilterBar from "@/components/EventFilterBar";
 import { useSession } from "@/lib/auth-client";
 import {
     API_URL,
     IEvent,
-    eventTypes,
+    filterAndSortEvents,
     findEventType,
     getEventId,
     isUpcomingEvent,
-    normalizeEventDate,
 } from "@/types/type";
 
 interface AllEventsProps {
     categorySlug?: string;
-    maxEvents?: number;
-    showViewAll?: boolean;
 }
 
-const AllEvents = ({
-    categorySlug,
-    maxEvents,
-    showViewAll = false,
-}: AllEventsProps) => {
+const AllEvents = ({ categorySlug }: AllEventsProps) => {
     const { data: session } = useSession();
     const userEmail = session?.user?.email?.toLowerCase() || "";
 
-    const activeCategory = findEventType(categorySlug);
-
-    const [events, setEvents] = useState<IEvent[]>([]);
+    const [allUpcomingEvents, setAllUpcomingEvents] = useState<IEvent[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [reloadKey, setReloadKey] = useState(0);
+
+    const [selectedCategory, setSelectedCategory] = useState(
+        categorySlug || "all"
+    );
+    const [searchQuery, setSearchQuery] = useState("");
+    const [showAll, setShowAll] = useState(false);
+    const [isDesktop, setIsDesktop] = useState(true);
+
+    // Sync responsive initial limit (9 on desktop/laptop, 6 on mobile)
+    useEffect(() => {
+        const mediaQuery = window.matchMedia("(min-width: 768px)");
+
+        const updateMatches = () => {
+            setIsDesktop(mediaQuery.matches);
+        };
+
+        updateMatches();
+        mediaQuery.addEventListener("change", updateMatches);
+
+        return () => {
+            mediaQuery.removeEventListener("change", updateMatches);
+        };
+    }, []);
 
     const handleRetry = useCallback(() => {
         setLoading(true);
@@ -54,12 +69,7 @@ const AllEvents = ({
 
         async function loadEvents() {
             try {
-                const endpoint =
-                    maxEvents === 6 && !categorySlug
-                        ? `${API_URL}/upcoming-events`
-                        : `${API_URL}/events`;
-
-                const res = await fetch(endpoint, {
+                const res = await fetch(`${API_URL}/events`, {
                     cache: "no-store",
                 });
 
@@ -76,22 +86,18 @@ const AllEvents = ({
                     throw new Error("Unexpected response format from server.");
                 }
 
-                const upcomingEvents = (data as IEvent[])
-                    .filter((event) => isUpcomingEvent(event.date))
-                    .filter((event) => {
-                        if (!categorySlug) return true;
-                        if (!activeCategory) return false;
-                        const matched = findEventType(event.type);
-                        return matched?.slug === activeCategory.slug;
-                    })
-                    .sort((a, b) =>
-                        normalizeEventDate(a.date).localeCompare(
-                            normalizeEventDate(b.date)
-                        )
-                    );
+                // Keep only upcoming events and prevent duplicate IDs
+                const seenIds = new Set<string>();
+                const upcomingEvents = (data as IEvent[]).filter((event) => {
+                    if (!isUpcomingEvent(event.date)) return false;
+                    const id = getEventId(event);
+                    if (id && seenIds.has(id)) return false;
+                    if (id) seenIds.add(id);
+                    return true;
+                });
 
                 if (!cancelled) {
-                    setEvents(upcomingEvents);
+                    setAllUpcomingEvents(upcomingEvents);
                     setError("");
                 }
             } catch (err) {
@@ -115,13 +121,42 @@ const AllEvents = ({
         return () => {
             cancelled = true;
         };
-    }, [categorySlug, activeCategory, maxEvents, reloadKey]);
+    }, [reloadKey]);
+
+    const handleCategoryChange = (category: string) => {
+        setSelectedCategory(category);
+        setShowAll(false);
+    };
+
+    const handleSearchChange = (query: string) => {
+        setSearchQuery(query);
+        setShowAll(false);
+    };
+
+    const handleResetFilters = () => {
+        setSelectedCategory("all");
+        setSearchQuery("");
+        setShowAll(false);
+    };
+
+    const activeCategory =
+        selectedCategory !== "all" ? findEventType(selectedCategory) : undefined;
+
+    const filteredEvents = filterAndSortEvents(
+        allUpcomingEvents,
+        selectedCategory,
+        searchQuery
+    );
+
+    const initialLimit = isDesktop ? 9 : 6;
+    const visibleEvents = showAll
+        ? filteredEvents
+        : filteredEvents.slice(0, initialLimit);
+    const hasMoreEvents = !showAll && filteredEvents.length > initialLimit;
 
     const headingTitle = activeCategory
         ? `Upcoming ${activeCategory.name} Events`
-        : categorySlug
-          ? "Category Not Found"
-          : "Upcoming Community Events";
+        : "Upcoming Community Events";
 
     return (
         <section className="w-full bg-card/50 px-4 py-14 transition-colors duration-300 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
@@ -149,44 +184,20 @@ const AllEvents = ({
 
                     <Link
                         href="/add-events"
-                        className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-90 dark:text-[#101B17]"
+                        className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-90 dark:text-[#090909]"
                     >
                         <Plus className="h-4 w-4" />
                         Create Event
                     </Link>
                 </div>
 
-                {/* Category Filter Links */}
-                <div className="mb-9 flex flex-wrap items-center gap-2">
-                    <Link
-                        href="/events"
-                        className={`rounded-full px-4 py-1.5 text-xs font-semibold transition sm:text-sm ${
-                            !categorySlug
-                                ? "bg-primary text-white shadow-sm dark:text-[#101B17]"
-                                : "border border-border bg-card text-foreground hover:border-primary hover:text-primary"
-                        }`}
-                    >
-                        All Events
-                    </Link>
-
-                    {eventTypes.map((item) => {
-                        const isActive = activeCategory?.slug === item.slug;
-
-                        return (
-                            <Link
-                                key={item.slug}
-                                href={`/category/${item.slug}`}
-                                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition sm:text-sm ${
-                                    isActive
-                                        ? "bg-primary text-white shadow-sm dark:text-[#101B17]"
-                                        : "border border-border bg-card text-foreground hover:border-primary hover:text-primary"
-                                }`}
-                            >
-                                {item.name}
-                            </Link>
-                        );
-                    })}
-                </div>
+                {/* Category Filter & Search Bar */}
+                <EventFilterBar
+                    selectedCategory={selectedCategory}
+                    onCategoryChange={handleCategoryChange}
+                    searchQuery={searchQuery}
+                    onSearchChange={handleSearchChange}
+                />
 
                 {/* Loading State */}
                 {loading && (
@@ -231,7 +242,7 @@ const AllEvents = ({
                         <button
                             type="button"
                             onClick={handleRetry}
-                            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 dark:text-[#101B17]"
+                            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 dark:text-[#090909]"
                         >
                             <RefreshCw className="h-4 w-4" />
                             Try Again
@@ -240,81 +251,88 @@ const AllEvents = ({
                 )}
 
                 {/* Empty State */}
-                {!loading && !error && events.length === 0 && (
+                {!loading && !error && filteredEvents.length === 0 && (
                     <div className="mx-auto max-w-lg rounded-2xl border border-border bg-card p-10 text-center">
                         <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-secondary text-primary">
                             <CalendarX2 className="h-6 w-6" />
                         </span>
 
-                        <h3 className="mt-4 text-lg font-bold text-heading">
-                            {activeCategory
-                                ? `No Upcoming ${activeCategory.name} Events`
-                                : categorySlug
-                                  ? "No Matching Category"
-                                  : "No Upcoming Events Yet"}
-                        </h3>
+                        {allUpcomingEvents.length === 0 ? (
+                            <>
+                                <h3 className="mt-4 text-lg font-bold text-heading">
+                                    No Upcoming Events Yet
+                                </h3>
 
-                        <p className="mt-1.5 text-sm text-foreground">
-                            {activeCategory
-                                ? `There are currently no upcoming ${activeCategory.name.toLowerCase()} events scheduled.`
-                                : "There are currently no scheduled future events. Be the first to organize a community drive!"}
-                        </p>
+                                <p className="mt-1.5 text-sm text-foreground">
+                                    There are currently no scheduled future
+                                    events. Be the first to organize a community
+                                    drive!
+                                </p>
 
-                        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-                            {categorySlug && (
                                 <Link
-                                    href="/events"
-                                    className="inline-flex items-center gap-2 rounded-xl border border-border bg-secondary px-5 py-2.5 text-sm font-semibold text-heading transition hover:border-primary hover:text-primary"
+                                    href="/add-events"
+                                    className="mt-6 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 dark:text-[#090909]"
                                 >
-                                    View All Events
+                                    <Plus className="h-4 w-4" />
+                                    Create an Event
                                 </Link>
-                            )}
+                            </>
+                        ) : (
+                            <>
+                                <h3 className="mt-4 text-lg font-bold text-heading">
+                                    No events found. Try another search.
+                                </h3>
 
-                            <Link
-                                href="/add-events"
-                                className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 dark:text-[#101B17]"
-                            >
-                                <Plus className="h-4 w-4" />
-                                Create an Event
-                            </Link>
-                        </div>
+                                <p className="mt-1.5 text-sm text-foreground">
+                                    Try adjusting your search keywords or
+                                    selecting a different category.
+                                </p>
+
+                                <button
+                                    type="button"
+                                    onClick={handleResetFilters}
+                                    className="mt-6 inline-flex items-center gap-2 rounded-xl border border-border bg-secondary px-5 py-2.5 text-sm font-semibold text-heading transition hover:border-primary hover:text-primary"
+                                >
+                                    Clear Filters
+                                </button>
+                            </>
+                        )}
                     </div>
                 )}
 
                 {/* Events Grid */}
-                {!loading && !error && events.length > 0 && (
+                {!loading && !error && visibleEvents.length > 0 && (
                     <>
                         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                            {(maxEvents ? events.slice(0, maxEvents) : events).map(
-                                (event) => {
-                                    const eventId = getEventId(event);
-                                    const isOwner =
-                                        Boolean(userEmail) &&
-                                        event.email?.toLowerCase() === userEmail;
+                            {visibleEvents.map((event) => {
+                                const eventId = getEventId(event);
+                                const isOwner =
+                                    Boolean(userEmail) &&
+                                    event.email?.toLowerCase() === userEmail;
 
-                                    return (
-                                        <EventCard
-                                            key={
-                                                eventId ||
-                                                `${event.title}-${event.date}`
-                                            }
-                                            event={event}
-                                            isOwner={isOwner}
-                                        />
-                                    );
-                                }
-                            )}
+                                return (
+                                    <EventCard
+                                        key={
+                                            eventId ||
+                                            `${event.title}-${event.date}`
+                                        }
+                                        event={event}
+                                        isOwner={isOwner}
+                                    />
+                                );
+                            })}
                         </div>
 
-                        {showViewAll && (
+                        {hasMoreEvents && (
                             <div className="mt-10 text-center">
-                                <Link
-                                    href="/events"
-                                    className="inline-flex items-center gap-2 rounded-xl border border-border bg-secondary px-6 py-3 text-sm font-semibold text-primary transition hover:bg-primary hover:text-white dark:hover:text-[#101B17]"
+                                <button
+                                    type="button"
+                                    onClick={() => setShowAll(true)}
+                                    className="inline-flex items-center gap-2 rounded-xl border border-border bg-secondary px-6 py-3 text-sm font-semibold text-primary transition hover:bg-primary hover:text-white dark:hover:text-[#090909]"
                                 >
                                     View All Events
                                     <ArrowRight className="h-4 w-4" />
-                                </Link>
+                                </button>
                             </div>
                         )}
                     </>

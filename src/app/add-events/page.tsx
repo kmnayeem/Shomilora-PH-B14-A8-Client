@@ -1,9 +1,8 @@
-
 // "use client";
 
-// import React, { useState } from "react";
+// import React, { useEffect, useState } from "react";
 // import { useRouter } from "next/navigation";
-// import Link from "next/link";
+// import toast from "react-hot-toast";
 
 // import {
 //   AlertCircle,
@@ -17,27 +16,45 @@
 // } from "lucide-react";
 
 // import { authClient } from "@/lib/auth-client";
-// import { getTokenFromClient } from "@/lib/getTokenFromClient";
+// import donationImg from "@/assets/donation.avif";
+// import foodDonationImg from "@/assets/food_donation.jpg";
+// import medicalCampImg from "@/assets/medical_camp.jpg";
+// import cleanupImg from "@/assets/cleanup.jpg";
+// import plantationImg from "@/assets/plantation.jpg";
+// import winterReliefImg from "@/assets/winter_relief.jpg";
+// import educationImg from "@/assets/education.webp";
 
 // const API_URL =
 //   process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:8000";
 
 // const presets = [
 //   {
-//     label: "Winter Clothes",
-//     url: "https://images.unsplash.com/photo-1483985988355-763728e1935b",
+//     label: "Donation",
+//     src: donationImg.src,
 //   },
 //   {
-//     label: "Blanket Relief",
-//     url: "https://images.unsplash.com/photo-1518391846015-55a9cc003b25",
+//     label: "Food Donation",
+//     src: foodDonationImg.src,
+//   },
+//   {
+//     label: "Medical",
+//     src: medicalCampImg.src,
 //   },
 //   {
 //     label: "Cleanup",
-//     url: "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b",
+//     src: cleanupImg.src,
 //   },
 //   {
-//     label: "Tree Plantation",
-//     url: "https://images.unsplash.com/photo-1448375240586-882707db888b",
+//     label: "Plantation",
+//     src: plantationImg.src,
+//   },
+//   {
+//     label: "Winter Relief",
+//     src: winterReliefImg.src,
+//   },
+//   {
+//     label: "Education",
+//     src: educationImg.src,
 //   },
 // ];
 
@@ -56,6 +73,7 @@
 
 //   const { data: session, isPending } = authClient.useSession();
 //   const user = session?.user;
+//   const token = session?.session?.token || "";
 
 //   const [eventDate, setEventDate] = useState("");
 //   const [thumbnail, setThumbnail] = useState("");
@@ -65,7 +83,12 @@
 //   const [success, setSuccess] = useState("");
 //   const [error, setError] = useState("");
 
-//   // Get local date
+//   useEffect(() => {
+//     if (!isPending && !user) {
+//       router.replace("/signin?error=auth_required");
+//     }
+//   }, [isPending, user, router]);
+
 //   const getToday = () => {
 //     const today = new Date();
 
@@ -78,7 +101,7 @@
 
 //   const today = getToday();
 
-//   // Handle form submit
+//   // CREATE EVENT
 //   const handleSubmit = async (
 //     e: React.FormEvent<HTMLFormElement>
 //   ) => {
@@ -89,13 +112,11 @@
 //     setError("");
 //     setSuccess("");
 
-//     // Login check
 //     if (!user?.email) {
-//       setError("You must be logged in to create an event.");
+//       setError("Please login first.");
 //       return;
 //     }
 
-//     // Date validation
 //     if (!eventDate || eventDate < getToday()) {
 //       setError("Past date is not allowed!");
 //       return;
@@ -107,7 +128,6 @@
 //     const location = formData.get("location") as string;
 //     const description = formData.get("description") as string;
 
-//     // Required field validation
 //     if (
 //       !title?.trim() ||
 //       !location?.trim() ||
@@ -121,7 +141,6 @@
 //     setLoading(true);
 
 //     try {
-//       // Event payload
 //       const payload = {
 //         title: title.trim(),
 //         type: eventType,
@@ -132,15 +151,12 @@
 //         email: user.email,
 //       };
 
-//       // Get authentication token
-//       const token = await getTokenFromClient();
-
-//       // Send data to backend
+//       // Send data to Backend
 //       const res = await fetch(`${API_URL}/events`, {
 //         method: "POST",
 //         headers: {
 //           "Content-Type": "application/json",
-//           authorization: `Bearer ${token}`,
+//           Authorization: `Bearer ${token}`,
 //         },
 //         body: JSON.stringify(payload),
 //       });
@@ -149,22 +165,19 @@
 
 //       if (!res.ok) {
 //         throw new Error(
-//           result.message || "Failed to publish event."
+//           result.message || "Failed to create event."
 //         );
 //       }
 
-//       console.log("Published Event:", result);
+//       setSuccess("Event created successfully!");
+//       toast.success("Event created successfully!");
 
-//       setSuccess("Event published successfully! 🎉 Redirecting...");
-
-//       // Reset form
 //       form.reset();
 
 //       setEventDate("");
 //       setThumbnail("");
 //       setEventType("Donation");
 
-//       // Redirect
 //       setTimeout(() => {
 //         router.push("/events");
 //       }, 1500);
@@ -172,73 +185,42 @@
 //     } catch (err) {
 //       console.error("Event Creation Error:", err);
 
-//       setError(
+//       const msg =
 //         err instanceof Error
 //           ? err.message
-//           : "Something went wrong."
-//       );
+//           : "Something went wrong.";
+//       setError(msg);
+//       toast.error(msg);
 //     } finally {
 //       setLoading(false);
 //     }
 //   };
 
-//   // Login required
-//   if (!isPending && !user) {
+//   if (isPending || !user) {
 //     return (
-//       <div className="mx-auto flex min-h-[70vh] max-w-md items-center justify-center px-4">
-//         <div className="w-full rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-
-//           <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-indigo-50 text-indigo-600">
-//             <AlertCircle className="h-6 w-6" />
-//           </span>
-
-//           <h2 className="mt-4 text-xl font-bold text-slate-900">
-//             Login Required
-//           </h2>
-
-//           <p className="mt-2 text-sm text-slate-600">
-//             Event create korte hole age login korte hobe.
-//           </p>
-
-//           <Link
-//             href="/login"
-//             className="mt-6 inline-flex items-center justify-center gap-2 rounded-lg bg-[#269b90] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#20877e]"
-//           >
-//             Go to Login
-//           </Link>
-
-//         </div>
-//       </div>
-//     );
-//   }
-
-//   // Loading session
-//   if (isPending) {
-//     return (
-//       <div className="flex min-h-[70vh] items-center justify-center">
-//         <Loader2 className="h-8 w-8 animate-spin text-[#269b90]" />
+//       <div className="flex min-h-[70vh] items-center justify-center bg-background">
+//         <Loader2 className="h-8 w-8 animate-spin text-primary" />
 //       </div>
 //     );
 //   }
 
 //   return (
-//     <div className="min-h-screen bg-[#f5f7fa] px-4 py-10 flex justify-center items-start">
+//     <div className="min-h-screen bg-background px-4 py-10 flex justify-center items-start transition-colors duration-300">
 
-//       <div className="w-full max-w-[620px] rounded-2xl bg-white p-6 sm:p-8 shadow-[0_8px_30px_rgba(0,0,0,0.08)]">
+//       <div className="w-full max-w-[620px] rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-lg">
 
-//         {/* Header */}
 //         <div className="mb-6">
 
-//           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eaf7f4] px-3 py-1 text-[11px] font-semibold text-[#248f83]">
-//             <Sparkles className="h-3.5 w-3.5" />
+//           <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-[11px] font-semibold text-primary">
+//             <Sparkles className="h-3.5 w-3.5 text-accent" />
 //             Social Service Drive
 //           </span>
 
-//           <h1 className="mt-2 text-2xl font-bold tracking-tight text-[#171923]">
+//           <h1 className="mt-2 text-2xl font-bold text-heading">
 //             Create a Community Event
 //           </h1>
 
-//           <p className="mt-1 text-sm text-gray-500">
+//           <p className="mt-1 text-sm text-foreground">
 //             Organize a local relief effort, environmental cleanup,
 //             or community support drive.
 //           </p>
@@ -247,11 +229,9 @@
 
 //         <form onSubmit={handleSubmit} className="space-y-5">
 
-//           {/* Event Title */}
 //           <div>
-
-//             <label className="mb-2 block text-xs font-semibold text-gray-800">
-//               Event Title <span className="text-red-500">*</span>
+//             <label className="mb-2 block text-xs font-semibold text-heading">
+//               Event Title <span className="text-rose-500">*</span>
 //             </label>
 
 //             <input
@@ -259,25 +239,21 @@
 //               name="title"
 //               placeholder="Enter event title"
 //               required
-//               className="w-full rounded-xl border border-gray-200 bg-[#f8f9fb] px-3 py-3 text-sm outline-none transition focus:border-[#269b90] focus:ring-2 focus:ring-[#269b90]/10"
+//               className="w-full rounded-xl border border-border bg-elevated px-3 py-3 text-sm text-heading outline-none placeholder:text-foreground/60 focus:border-primary focus:ring-2 focus:ring-primary/15"
 //             />
-
 //           </div>
 
-//           {/* Event Type & Date */}
 //           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
 
 //             <div>
-
-//               <label className="mb-2 block text-xs font-semibold text-gray-800">
-//                 Event Type <span className="text-red-500">*</span>
+//               <label className="mb-2 block text-xs font-semibold text-heading">
+//                 Event Type <span className="text-rose-500">*</span>
 //               </label>
 
 //               <select
 //                 value={eventType}
 //                 onChange={(e) => setEventType(e.target.value)}
-//                 required
-//                 className="w-full rounded-xl border border-gray-200 bg-[#f8f9fb] px-3 py-3 text-sm outline-none focus:border-[#269b90] focus:ring-2 focus:ring-[#269b90]/10"
+//                 className="w-full rounded-xl border border-border bg-elevated px-3 py-3 text-sm text-heading outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
 //               >
 //                 {eventTypes.map((type) => (
 //                   <option key={type} value={type}>
@@ -285,133 +261,103 @@
 //                   </option>
 //                 ))}
 //               </select>
-
 //             </div>
 
 //             <div>
-
-//               <label className="mb-2 block text-xs font-semibold text-gray-800">
-//                 Event Date <span className="text-red-500">*</span>
+//               <label className="mb-2 block text-xs font-semibold text-heading">
+//                 Event Date <span className="text-rose-500">*</span>
 //               </label>
 
 //               <input
 //                 type="date"
 //                 name="date"
-//                 required
 //                 min={today}
+//                 required
 //                 value={eventDate}
 //                 onChange={(e) => setEventDate(e.target.value)}
-//                 className="w-full rounded-xl border border-gray-200 bg-[#f8f9fb] px-3 py-3 text-sm outline-none focus:border-[#269b90] focus:ring-2 focus:ring-[#269b90]/10"
+//                 className="w-full rounded-xl border border-border bg-elevated px-3 py-3 text-sm text-heading outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
 //               />
 
-//               <p className="mt-1.5 text-[11px] text-gray-400">
+//               <p className="mt-1 text-[11px] text-foreground">
 //                 Dates must be today or later.
 //               </p>
-
 //             </div>
 
 //           </div>
 
-//           {/* Location */}
 //           <div>
-
-//             <label className="mb-2 block text-xs font-semibold text-gray-800">
-//               Location / Venue <span className="text-red-500">*</span>
+//             <label className="mb-2 block text-xs font-semibold text-heading">
+//               Location / Venue <span className="text-rose-500">*</span>
 //             </label>
 
 //             <div className="relative">
-
-//               <MapPin className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
+//               <MapPin className="absolute left-3 top-3.5 h-4 w-4 text-foreground" />
 
 //               <input
 //                 type="text"
 //                 name="location"
 //                 placeholder="Enter event location"
 //                 required
-//                 className="w-full rounded-xl border border-gray-200 bg-[#f8f9fb] py-3 pl-10 pr-3 text-sm outline-none focus:border-[#269b90] focus:ring-2 focus:ring-[#269b90]/10"
+//                 className="w-full rounded-xl border border-border bg-elevated py-3 pl-10 pr-3 text-sm text-heading outline-none placeholder:text-foreground/60 focus:border-primary focus:ring-2 focus:ring-primary/15"
 //               />
-
 //             </div>
-
 //           </div>
 
-//           {/* Thumbnail URL */}
 //           <div>
-
-//             <label className="mb-2 block text-xs font-semibold text-gray-800">
-//               Thumbnail Image URL <span className="text-red-500">*</span>
+//             <label className="mb-2 block text-xs font-semibold text-heading">
+//               Thumbnail Image URL <span className="text-rose-500">*</span>
 //             </label>
 
 //             <div className="relative">
-
-//               <ImageIcon className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
+//               <ImageIcon className="absolute left-3 top-3.5 h-4 w-4 text-foreground" />
 
 //               <input
 //                 type="url"
 //                 name="thumbnail"
 //                 value={thumbnail}
 //                 onChange={(e) => setThumbnail(e.target.value)}
-//                 placeholder="https://images.unsplash.com/photo-..."
+//                 placeholder="https://images.unsplash.com/..."
 //                 required
-//                 className="w-full rounded-xl border border-gray-200 bg-[#f8f9fb] py-3 pl-10 pr-3 text-sm outline-none focus:border-[#269b90] focus:ring-2 focus:ring-[#269b90]/10"
+//                 className="w-full rounded-xl border border-border bg-elevated py-3 pl-10 pr-3 text-sm text-heading outline-none placeholder:text-foreground/60 focus:border-primary focus:ring-2 focus:ring-primary/15"
 //               />
-
 //             </div>
 
-//             {/* Quick Presets */}
-//             <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px]">
+//             <div className="mt-2 flex flex-wrap gap-2 text-[11px]">
+//               {presets.map((preset) => {
+//                 const presetUrl =
+//                   typeof window !== "undefined" && preset.src.startsWith("/")
+//                     ? `${window.location.origin}${preset.src}`
+//                     : preset.src;
 
-//               <span className="text-gray-400">
-//                 Quick photo presets:
-//               </span>
-
-//               {presets.map((preset, index) => (
-//                 <React.Fragment key={preset.label}>
-
+//                 return (
 //                   <button
+//                     key={preset.label}
 //                     type="button"
-//                     onClick={() => setThumbnail(preset.url)}
-//                     className={`transition hover:text-[#269b90] ${
-//                       thumbnail === preset.url
-//                         ? "font-semibold text-[#269b90]"
-//                         : "text-[#579d96]"
+//                     onClick={() => setThumbnail(presetUrl)}
+//                     className={`transition hover:text-primary ${
+//                       thumbnail === presetUrl
+//                         ? "font-semibold text-primary"
+//                         : "text-foreground"
 //                     }`}
 //                   >
 //                     {preset.label}
 //                   </button>
-
-//                   {index !== presets.length - 1 && (
-//                     <span className="text-gray-300">•</span>
-//                   )}
-
-//                 </React.Fragment>
-//               ))}
-
+//                 );
+//               })}
 //             </div>
 
-//             {/* Image Preview */}
 //             {thumbnail && (
-//               <div className="mt-3">
-
-//                 <img
-//                   src={thumbnail}
-//                   alt="Event thumbnail preview"
-//                   onError={(e) => {
-//                     e.currentTarget.style.display = "none";
-//                   }}
-//                   className="h-36 w-full rounded-xl border border-gray-200 object-cover"
-//                 />
-
-//               </div>
+//               <img
+//                 src={thumbnail}
+//                 alt="Event thumbnail preview"
+//                 className="mt-3 h-36 w-full rounded-xl border border-border object-cover"
+//               />
 //             )}
-
 //           </div>
 
-//           {/* Description */}
 //           <div>
-
-//             <label className="mb-2 block text-xs font-semibold text-gray-800">
-//               Event Description <span className="text-red-500">*</span>
+//             <label className="mb-2 block text-xs font-semibold text-heading">
+//               Event Description <span className="text-rose-500">*</span>
 //             </label>
 
 //             <textarea
@@ -419,22 +365,20 @@
 //               rows={5}
 //               placeholder="Write about your community event..."
 //               required
-//               className="w-full resize-y rounded-xl border border-gray-200 bg-[#f8f9fb] px-3 py-3 text-sm outline-none transition focus:border-[#269b90] focus:ring-2 focus:ring-[#269b90]/10"
+//               className="w-full rounded-xl border border-border bg-elevated px-3 py-3 text-sm text-heading outline-none placeholder:text-foreground/60 focus:border-primary focus:ring-2 focus:ring-primary/15"
 //             />
-
 //           </div>
 
-//           {/* Organizer Email */}
-//           <div className="rounded-xl border border-gray-200 bg-[#f8f9fb] px-3 py-3">
+//           <div className="rounded-xl border border-border bg-elevated px-3 py-3">
 
-//             <div className="flex flex-wrap items-center justify-between gap-2">
+//             <div className="flex items-center justify-between gap-2">
 
 //               <label
 //                 htmlFor="organizerEmail"
-//                 className="flex items-center gap-2 text-xs text-gray-500"
+//                 className="flex items-center gap-2 text-xs text-foreground"
 //               >
-//                 <Mail className="h-4 w-4" />
-//                 Organizer Email attached:
+//                 <Mail className="h-4 w-4 text-primary" />
+//                 Organizer Email:
 //               </label>
 
 //               <input
@@ -442,43 +386,32 @@
 //                 type="email"
 //                 value={user?.email || ""}
 //                 readOnly
-//                 disabled
-//                 className="min-w-0 flex-1 bg-transparent text-right text-xs font-medium text-gray-700 outline-none"
+//                 className="min-w-0 flex-1 bg-transparent text-right text-xs font-medium text-heading outline-none"
 //               />
 
 //             </div>
 
 //           </div>
 
-//           {/* Error Message */}
 //           {error && (
-//             <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
-
+//             <div className="flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-600 dark:text-rose-400">
 //               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-
 //               <span>{error}</span>
-
 //             </div>
 //           )}
 
-//           {/* Success Message */}
 //           {success && (
-//             <div className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
-
+//             <div className="flex items-start gap-2 rounded-xl border border-primary/30 bg-secondary px-4 py-3 text-sm text-primary">
 //               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
-
 //               <span>{success}</span>
-
 //             </div>
 //           )}
 
-//           {/* Submit Button */}
 //           <button
 //             type="submit"
 //             disabled={loading || isPending}
-//             className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#269b90] py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#20877e] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+//             className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-60 dark:text-[#090909]"
 //           >
-
 //             {loading ? (
 //               <>
 //                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -490,21 +423,15 @@
 //                 Publish Event
 //               </>
 //             )}
-
 //           </button>
 
 //         </form>
-
 //       </div>
-
 //     </div>
 //   );
 // };
 
 // export default AddEventPage;
-
-
-
 
 
 
@@ -526,6 +453,7 @@ import {
 } from "lucide-react";
 
 import { authClient } from "@/lib/auth-client";
+
 import donationImg from "@/assets/donation.avif";
 import foodDonationImg from "@/assets/food_donation.jpg";
 import medicalCampImg from "@/assets/medical_camp.jpg";
@@ -537,6 +465,7 @@ import educationImg from "@/assets/education.webp";
 const API_URL =
   process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:8000";
 
+// Quick Photo Presets
 const presets = [
   {
     label: "Donation",
@@ -592,13 +521,16 @@ const AddEventPage = () => {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState("");
   const [error, setError] = useState("");
+  const [imgError, setImgError] = useState(false);
 
+  // Redirect if user is not logged in
   useEffect(() => {
     if (!isPending && !user) {
       router.replace("/signin?error=auth_required");
     }
   }, [isPending, user, router]);
 
+  // Get today's date
   const getToday = () => {
     const today = new Date();
 
@@ -611,7 +543,18 @@ const AddEventPage = () => {
 
   const today = getToday();
 
-  // CREATE EVENT
+  // Select preset image
+  const handlePresetSelect = (src: string) => {
+    const presetUrl =
+      src.startsWith("/")
+        ? `${window.location.origin}${src}`
+        : src;
+
+    setThumbnail(presetUrl);
+    setImgError(false);
+  };
+
+  // Create Event
   const handleSubmit = async (
     e: React.FormEvent<HTMLFormElement>
   ) => {
@@ -687,6 +630,7 @@ const AddEventPage = () => {
       setEventDate("");
       setThumbnail("");
       setEventType("Donation");
+      setImgError(false);
 
       setTimeout(() => {
         router.push("/events");
@@ -699,13 +643,16 @@ const AddEventPage = () => {
         err instanceof Error
           ? err.message
           : "Something went wrong.";
+
       setError(msg);
       toast.error(msg);
+
     } finally {
       setLoading(false);
     }
   };
 
+  // Loading Session
   if (isPending || !user) {
     return (
       <div className="flex min-h-[70vh] items-center justify-center bg-background">
@@ -715,10 +662,11 @@ const AddEventPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background px-4 py-10 flex justify-center items-start transition-colors duration-300">
+    <div className="flex min-h-screen items-start justify-center bg-background px-4 py-10 transition-colors duration-300">
 
-      <div className="w-full max-w-[620px] rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-lg">
+      <div className="w-full max-w-[620px] rounded-2xl border border-border bg-card p-6 shadow-lg sm:p-8">
 
+        {/* Header */}
         <div className="mb-6">
 
           <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-[11px] font-semibold text-primary">
@@ -739,6 +687,7 @@ const AddEventPage = () => {
 
         <form onSubmit={handleSubmit} className="space-y-5">
 
+          {/* Event Title */}
           <div>
             <label className="mb-2 block text-xs font-semibold text-heading">
               Event Title <span className="text-rose-500">*</span>
@@ -753,6 +702,7 @@ const AddEventPage = () => {
             />
           </div>
 
+          {/* Event Type & Date */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
 
             <div>
@@ -795,6 +745,7 @@ const AddEventPage = () => {
 
           </div>
 
+          {/* Location */}
           <div>
             <label className="mb-2 block text-xs font-semibold text-heading">
               Location / Venue <span className="text-rose-500">*</span>
@@ -813,6 +764,7 @@ const AddEventPage = () => {
             </div>
           </div>
 
+          {/* Thumbnail Image */}
           <div>
             <label className="mb-2 block text-xs font-semibold text-heading">
               Thumbnail Image URL <span className="text-rose-500">*</span>
@@ -825,46 +777,79 @@ const AddEventPage = () => {
                 type="url"
                 name="thumbnail"
                 value={thumbnail}
-                onChange={(e) => setThumbnail(e.target.value)}
+                onChange={(e) => {
+                  setThumbnail(e.target.value);
+                  setImgError(false);
+                }}
                 placeholder="https://images.unsplash.com/..."
                 required
                 className="w-full rounded-xl border border-border bg-elevated py-3 pl-10 pr-3 text-sm text-heading outline-none placeholder:text-foreground/60 focus:border-primary focus:ring-2 focus:ring-primary/15"
               />
             </div>
 
-            <div className="mt-2 flex flex-wrap gap-2 text-[11px]">
-              {presets.map((preset) => {
+            {/* Quick Photo Presets */}
+            <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px]">
+
+              <span className="font-medium text-foreground">
+                Quick Photo Presets:
+              </span>
+
+              {presets.map((preset, index) => {
                 const presetUrl =
                   typeof window !== "undefined" && preset.src.startsWith("/")
                     ? `${window.location.origin}${preset.src}`
                     : preset.src;
 
+                const isSelected = thumbnail === presetUrl;
+
                 return (
-                  <button
-                    key={preset.label}
-                    type="button"
-                    onClick={() => setThumbnail(presetUrl)}
-                    className={`transition hover:text-primary ${
-                      thumbnail === presetUrl
-                        ? "font-semibold text-primary"
-                        : "text-foreground"
-                    }`}
-                  >
-                    {preset.label}
-                  </button>
+                  <React.Fragment key={preset.label}>
+
+                    <button
+                      type="button"
+                      onClick={() => handlePresetSelect(preset.src)}
+                      aria-pressed={isSelected}
+                      className={`transition-colors hover:text-primary ${
+                        isSelected
+                          ? "font-bold text-primary"
+                          : "text-[#579d96]"
+                      }`}
+                    >
+                      {preset.label}
+                    </button>
+
+                    {index !== presets.length - 1 && (
+                      <span className="text-gray-300">|</span>
+                    )}
+
+                  </React.Fragment>
                 );
               })}
+
             </div>
 
+            {/* Image Preview */}
             {thumbnail && (
-              <img
-                src={thumbnail}
-                alt="Event thumbnail preview"
-                className="mt-3 h-36 w-full rounded-xl border border-border object-cover"
-              />
+              <div className="mt-3">
+
+                {!imgError ? (
+                  <img
+                    src={thumbnail}
+                    alt="Event thumbnail preview"
+                    onError={() => setImgError(true)}
+                    className="h-36 w-full rounded-xl border border-border object-cover"
+                  />
+                ) : (
+                  <div className="flex h-36 w-full items-center justify-center rounded-xl border border-border bg-secondary text-sm text-foreground">
+                    Image preview unavailable
+                  </div>
+                )}
+
+              </div>
             )}
           </div>
 
+          {/* Event Description */}
           <div>
             <label className="mb-2 block text-xs font-semibold text-heading">
               Event Description <span className="text-rose-500">*</span>
@@ -875,10 +860,11 @@ const AddEventPage = () => {
               rows={5}
               placeholder="Write about your community event..."
               required
-              className="w-full rounded-xl border border-border bg-elevated px-3 py-3 text-sm text-heading outline-none placeholder:text-foreground/60 focus:border-primary focus:ring-2 focus:ring-primary/15"
+              className="w-full resize-y rounded-xl border border-border bg-elevated px-3 py-3 text-sm text-heading outline-none placeholder:text-foreground/60 focus:border-primary focus:ring-2 focus:ring-primary/15"
             />
           </div>
 
+          {/* Organizer Email */}
           <div className="rounded-xl border border-border bg-elevated px-3 py-3">
 
             <div className="flex items-center justify-between gap-2">
@@ -903,6 +889,7 @@ const AddEventPage = () => {
 
           </div>
 
+          {/* Error Message */}
           {error && (
             <div className="flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-600 dark:text-rose-400">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -910,6 +897,7 @@ const AddEventPage = () => {
             </div>
           )}
 
+          {/* Success Message */}
           {success && (
             <div className="flex items-start gap-2 rounded-xl border border-primary/30 bg-secondary px-4 py-3 text-sm text-primary">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
@@ -917,10 +905,11 @@ const AddEventPage = () => {
             </div>
           )}
 
+          {/* Submit Button */}
           <button
             type="submit"
             disabled={loading || isPending}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-60 dark:text-[#090909]"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 dark:text-[#090909]"
           >
             {loading ? (
               <>
@@ -942,3 +931,4 @@ const AddEventPage = () => {
 };
 
 export default AddEventPage;
+

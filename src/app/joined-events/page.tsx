@@ -13,12 +13,14 @@ import {
     RefreshCw,
 } from "lucide-react";
 import EventCard from "@/components/EventCard";
+import EventFilterBar from "@/components/EventFilterBar";
 import { useSession } from "@/lib/auth-client";
 import {
     API_URL,
     IEvent,
+    filterAndSortEvents,
     getEventId,
-    normalizeEventDate,
+    sortEventsByDate,
 } from "@/types/type";
 
 export default function JoinedEventsPage() {
@@ -33,6 +35,8 @@ export default function JoinedEventsPage() {
     const [error, setError] = useState("");
     const [cancellingId, setCancellingId] = useState("");
     const [reloadKey, setReloadKey] = useState(0);
+    const [selectedCategory, setSelectedCategory] = useState("all");
+    const [searchQuery, setSearchQuery] = useState("");
 
     // Redirect unauthenticated users to sign in
     useEffect(() => {
@@ -77,11 +81,7 @@ export default function JoinedEventsPage() {
                     throw new Error("Unexpected response format from server.");
                 }
 
-                const sortedEvents = [...(data as IEvent[])].sort((a, b) =>
-                    normalizeEventDate(a.date).localeCompare(
-                        normalizeEventDate(b.date)
-                    )
-                );
+                const sortedEvents = sortEventsByDate(data as IEvent[], "asc");
 
                 if (!cancelled) {
                     setEvents(sortedEvents);
@@ -159,11 +159,17 @@ export default function JoinedEventsPage() {
         );
     }
 
+    const filteredEvents = filterAndSortEvents(
+        events,
+        selectedCategory,
+        searchQuery
+    );
+
     return (
         <section className="min-h-screen bg-background px-4 py-12 transition-colors duration-300 sm:px-6 lg:px-8">
             <div className="mx-auto w-full max-w-7xl">
                 {/* Page Header */}
-                <div className="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+                <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
                     <div>
                         <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-xs font-semibold text-primary">
                             <CalendarCheck className="h-3.5 w-3.5 text-accent" />
@@ -182,12 +188,20 @@ export default function JoinedEventsPage() {
 
                     <Link
                         href="/events"
-                        className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-90 dark:text-[#101B17]"
+                        className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-90 dark:text-[#090909]"
                     >
                         <Compass className="h-4 w-4" />
                         Explore Events
                     </Link>
                 </div>
+
+                {/* Category Filter & Search Bar */}
+                <EventFilterBar
+                    selectedCategory={selectedCategory}
+                    onCategoryChange={setSelectedCategory}
+                    searchQuery={searchQuery}
+                    onSearchChange={setSearchQuery}
+                />
 
                 {/* Loading State */}
                 {loading && (
@@ -232,7 +246,7 @@ export default function JoinedEventsPage() {
                         <button
                             type="button"
                             onClick={handleRetry}
-                            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 dark:text-[#101B17]"
+                            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 dark:text-[#090909]"
                         >
                             <RefreshCw className="h-4 w-4" />
                             Try Again
@@ -241,35 +255,61 @@ export default function JoinedEventsPage() {
                 )}
 
                 {/* Empty State */}
-                {!loading && !error && events.length === 0 && (
+                {!loading && !error && filteredEvents.length === 0 && (
                     <div className="mx-auto max-w-lg rounded-2xl border border-border bg-card p-10 text-center shadow-sm">
                         <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-secondary text-primary">
                             <CalendarX2 className="h-6 w-6" />
                         </span>
 
-                        <h2 className="mt-4 text-lg font-bold text-heading">
-                            No Joined Events Yet
-                        </h2>
+                        {events.length === 0 ? (
+                            <>
+                                <h2 className="mt-4 text-lg font-bold text-heading">
+                                    No Joined Events Yet
+                                </h2>
 
-                        <p className="mt-1.5 text-sm text-foreground">
-                            You haven&apos;t joined any community events yet.
-                            Explore upcoming drives to get started!
-                        </p>
+                                <p className="mt-1.5 text-sm text-foreground">
+                                    You haven&apos;t joined any community events
+                                    yet. Explore upcoming drives to get started!
+                                </p>
 
-                        <Link
-                            href="/events"
-                            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 dark:text-[#101B17]"
-                        >
-                            <Compass className="h-4 w-4" />
-                            Browse Upcoming Events
-                        </Link>
+                                <Link
+                                    href="/events"
+                                    className="mt-6 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 dark:text-[#090909]"
+                                >
+                                    <Compass className="h-4 w-4" />
+                                    Browse Upcoming Events
+                                </Link>
+                            </>
+                        ) : (
+                            <>
+                                <h2 className="mt-4 text-lg font-bold text-heading">
+                                    No events found. Try another search.
+                                </h2>
+
+                                <p className="mt-1.5 text-sm text-foreground">
+                                    Try adjusting your search keywords or
+                                    selecting a different category.
+                                </p>
+
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setSelectedCategory("all");
+                                        setSearchQuery("");
+                                    }}
+                                    className="mt-6 inline-flex items-center gap-2 rounded-xl border border-border bg-secondary px-5 py-2.5 text-sm font-semibold text-heading transition hover:border-primary hover:text-primary"
+                                >
+                                    Clear Filters
+                                </button>
+                            </>
+                        )}
                     </div>
                 )}
 
                 {/* Joined Events Grid */}
-                {!loading && !error && events.length > 0 && (
+                {!loading && !error && filteredEvents.length > 0 && (
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                        {events.map((event) => {
+                        {filteredEvents.map((event) => {
                             const eventId = getEventId(event);
                             return (
                                 <EventCard

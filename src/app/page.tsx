@@ -8,7 +8,7 @@ export default function Home() {
     <div className="flex w-full flex-col flex-1 bg-background font-sans">
       <Hero />
       <Feature />
-      <AllEvents maxEvents={6} showViewAll />
+      <AllEvents />
       <CommunityGallery />
     </div>
   );

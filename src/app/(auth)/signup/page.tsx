@@ -143,7 +143,7 @@ export default function SignUpPage() {
                             <input
                                 type="text"
                                 name="name"
-                                placeholder="Tanvir Ahmed"
+                                placeholder="Your Name"
                                 required
                                 className="w-full h-full pl-3 bg-transparent outline-none text-sm text-heading placeholder:text-foreground/60"
                             />
