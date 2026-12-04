@@ -41,10 +41,13 @@
 
 
 
+
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Toaster } from "react-hot-toast";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { ThemeProvider } from "@/components/Theme";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -74,15 +77,20 @@ export default function RootLayout({
         >
             <body className="min-h-screen bg-background text-foreground transition-colors duration-300">
 
-                <Navbar />
+                <ThemeProvider>
+                    <Navbar />
 
-                <main className="min-h-screen">
-                    {children}
-                </main>
+                    <main className="min-h-screen">
+                        {children}
+                    </main>
 
-                <Toaster position="top-right" />
+                    <Toaster position="top-right" />
+
+                    <Footer />
+                </ThemeProvider>
 
             </body>
         </html>
     );
 }
+

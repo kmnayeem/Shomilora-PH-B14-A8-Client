@@ -1,7 +1,6 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -20,6 +19,8 @@ import {
 } from "lucide-react";
 
 import { useSession, signOut } from "@/lib/auth-client";
+import { useTheme } from "@/components/Theme";
+
 import toast from "react-hot-toast";
 
 import logo from "@/assets/Shomilora_Logo.png";
@@ -30,34 +31,8 @@ export default function Navbar() {
 
     const { data, isPending } = useSession();
 
-    const [dark, setDark] = useState(false);
-
-    // Load Theme
-    useEffect(() => {
-        const savedTheme = localStorage.getItem("theme");
-        const isDark = savedTheme === "dark";
-
-        setDark(isDark);
-
-        document.documentElement.classList.toggle("dark", isDark);
-    }, []);
-
-    // Toggle Theme
-    const toggleTheme = () => {
-        const newDark = !dark;
-
-        setDark(newDark);
-
-        document.documentElement.classList.toggle(
-            "dark",
-            newDark
-        );
-
-        localStorage.setItem(
-            "theme",
-            newDark ? "dark" : "light"
-        );
-    };
+    // Global Theme
+    const { dark, toggleTheme } = useTheme();
 
     // Logout
     const handleLogout = async () => {
