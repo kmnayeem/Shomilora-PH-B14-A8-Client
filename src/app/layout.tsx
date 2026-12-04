@@ -91,7 +91,16 @@ export default function RootLayout({
                         {children}
                     </main>
 
-                    <Toaster position="top-right" />
+                    <Toaster
+                        position="top-right"
+                        toastOptions={{
+                            style: {
+                                background: "var(--card)",
+                                color: "var(--heading)",
+                                border: "1px solid var(--border)",
+                            },
+                        }}
+                    />
 
                     <Footer />
                 </ThemeProvider>

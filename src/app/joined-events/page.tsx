@@ -150,9 +150,9 @@ export default function JoinedEventsPage() {
 
     if (sessionPending || !user) {
         return (
-            <div className="flex min-h-[70vh] flex-col items-center justify-center gap-3 bg-[#f5f7fa] dark:bg-slate-950">
-                <Loader2 className="h-9 w-9 animate-spin text-[#269b90]" />
-                <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
+            <div className="flex min-h-[70vh] flex-col items-center justify-center gap-3 bg-background">
+                <Loader2 className="h-9 w-9 animate-spin text-primary" />
+                <p className="text-sm font-medium text-foreground">
                     Checking your session...
                 </p>
             </div>
@@ -160,21 +160,21 @@ export default function JoinedEventsPage() {
     }
 
     return (
-        <section className="min-h-screen bg-[#f5f7fa] px-4 py-12 transition-colors duration-300 dark:bg-slate-950 sm:px-6 lg:px-8">
+        <section className="min-h-screen bg-background px-4 py-12 transition-colors duration-300 sm:px-6 lg:px-8">
             <div className="mx-auto w-full max-w-7xl">
                 {/* Page Header */}
                 <div className="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
                     <div>
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eaf7f4] px-3 py-1 text-xs font-semibold text-[#159b7d] dark:bg-teal-900/30 dark:text-teal-300">
-                            <CalendarCheck className="h-3.5 w-3.5" />
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-xs font-semibold text-primary">
+                            <CalendarCheck className="h-3.5 w-3.5 text-accent" />
                             My Participation
                         </span>
 
-                        <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-3xl lg:text-4xl">
+                        <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight text-heading sm:text-3xl lg:text-4xl">
                             Joined Events
                         </h1>
 
-                        <p className="mt-2 max-w-2xl text-sm text-slate-500 dark:text-slate-400">
+                        <p className="mt-2 max-w-2xl text-sm text-foreground">
                             Events you have joined as a volunteer, sorted by
                             event date.
                         </p>
@@ -182,7 +182,7 @@ export default function JoinedEventsPage() {
 
                     <Link
                         href="/events"
-                        className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#269b90] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#20877e]"
+                        className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-90 dark:text-[#101B17]"
                     >
                         <Compass className="h-4 w-4" />
                         Explore Events
@@ -199,15 +199,15 @@ export default function JoinedEventsPage() {
                         {Array.from({ length: 3 }).map((_, index) => (
                             <div
                                 key={index}
-                                className="flex h-[380px] animate-pulse flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white dark:border-slate-700/80 dark:bg-slate-800/60"
+                                className="flex h-[380px] animate-pulse flex-col overflow-hidden rounded-2xl border border-border bg-card"
                             >
-                                <div className="h-48 w-full bg-slate-200 dark:bg-slate-700" />
+                                <div className="h-48 w-full bg-secondary" />
                                 <div className="flex flex-1 flex-col p-5">
-                                    <div className="mb-3 h-3.5 w-24 rounded bg-slate-200 dark:bg-slate-700" />
-                                    <div className="mb-2 h-5 w-4/5 rounded bg-slate-200 dark:bg-slate-700" />
-                                    <div className="mb-4 h-5 w-2/3 rounded bg-slate-200 dark:bg-slate-700" />
-                                    <div className="mb-6 h-4 w-1/2 rounded bg-slate-200 dark:bg-slate-700" />
-                                    <div className="mt-auto h-10 w-full rounded-xl bg-slate-200 dark:bg-slate-700" />
+                                    <div className="mb-3 h-3.5 w-24 rounded bg-secondary" />
+                                    <div className="mb-2 h-5 w-4/5 rounded bg-secondary" />
+                                    <div className="mb-4 h-5 w-2/3 rounded bg-secondary" />
+                                    <div className="mb-6 h-4 w-1/2 rounded bg-secondary" />
+                                    <div className="mt-auto h-10 w-full rounded-xl bg-secondary" />
                                 </div>
                             </div>
                         ))}
@@ -216,23 +216,23 @@ export default function JoinedEventsPage() {
 
                 {/* Error State */}
                 {!loading && error && (
-                    <div className="mx-auto max-w-lg rounded-2xl border border-rose-200 bg-white p-8 text-center shadow-sm dark:border-rose-900/50 dark:bg-slate-900">
-                        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-rose-50 text-rose-600 dark:bg-rose-900/40 dark:text-rose-400">
+                    <div className="mx-auto max-w-lg rounded-2xl border border-rose-500/30 bg-card p-8 text-center shadow-sm">
+                        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400">
                             <AlertCircle className="h-6 w-6" />
                         </span>
 
-                        <h2 className="mt-4 text-lg font-bold text-slate-900 dark:text-white">
+                        <h2 className="mt-4 text-lg font-bold text-heading">
                             Could not load joined events
                         </h2>
 
-                        <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
+                        <p className="mt-1.5 text-sm text-foreground">
                             {error}
                         </p>
 
                         <button
                             type="button"
                             onClick={handleRetry}
-                            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#269b90] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#20877e]"
+                            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 dark:text-[#101B17]"
                         >
                             <RefreshCw className="h-4 w-4" />
                             Try Again
@@ -242,23 +242,23 @@ export default function JoinedEventsPage() {
 
                 {/* Empty State */}
                 {!loading && !error && events.length === 0 && (
-                    <div className="mx-auto max-w-lg rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-teal-50 text-[#159b7d] dark:bg-teal-900/30 dark:text-teal-300">
+                    <div className="mx-auto max-w-lg rounded-2xl border border-border bg-card p-10 text-center shadow-sm">
+                        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-secondary text-primary">
                             <CalendarX2 className="h-6 w-6" />
                         </span>
 
-                        <h2 className="mt-4 text-lg font-bold text-slate-900 dark:text-white">
+                        <h2 className="mt-4 text-lg font-bold text-heading">
                             No Joined Events Yet
                         </h2>
 
-                        <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
+                        <p className="mt-1.5 text-sm text-foreground">
                             You haven&apos;t joined any community events yet.
                             Explore upcoming drives to get started!
                         </p>
 
                         <Link
                             href="/events"
-                            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#269b90] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#20877e]"
+                            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 dark:text-[#101B17]"
                         >
                             <Compass className="h-4 w-4" />
                             Browse Upcoming Events

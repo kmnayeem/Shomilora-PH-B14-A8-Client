@@ -86,19 +86,19 @@ const CommunityGallery = () => {
     }, [reloadKey]);
 
     return (
-        <section className="w-full bg-slate-50 px-4 py-14 transition-colors duration-300 dark:bg-slate-950 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <section className="w-full bg-background px-4 py-14 transition-colors duration-300 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
             <div className="mx-auto w-full max-w-7xl">
                 <div className="mx-auto mb-10 max-w-2xl text-center">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-bold uppercase tracking-[1.5px] text-teal-600 dark:bg-teal-900/30 dark:text-teal-400">
-                        <Camera className="h-3.5 w-3.5" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-xs font-bold uppercase tracking-[1.5px] text-primary">
+                        <Camera className="h-3.5 w-3.5 text-accent" />
                         Community Gallery
                     </span>
 
-                    <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-3xl lg:text-4xl">
+                    <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-heading sm:text-3xl lg:text-4xl">
                         Completed Initiatives &amp; Past Drives
                     </h2>
 
-                    <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+                    <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-foreground">
                         Look back at previously completed community events that
                         brought neighbors together for real local impact.
                     </p>
@@ -114,15 +114,15 @@ const CommunityGallery = () => {
                         {Array.from({ length: 3 }).map((_, index) => (
                             <div
                                 key={index}
-                                className="flex h-[380px] animate-pulse flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white dark:border-slate-800 dark:bg-slate-900"
+                                className="flex h-[380px] animate-pulse flex-col overflow-hidden rounded-2xl border border-border bg-card"
                             >
-                                <div className="h-48 w-full bg-slate-200 dark:bg-slate-800" />
+                                <div className="h-48 w-full bg-secondary" />
                                 <div className="flex flex-1 flex-col p-5">
-                                    <div className="mb-3 h-3.5 w-24 rounded bg-slate-200 dark:bg-slate-800" />
-                                    <div className="mb-2 h-5 w-4/5 rounded bg-slate-200 dark:bg-slate-800" />
-                                    <div className="mb-4 h-5 w-2/3 rounded bg-slate-200 dark:bg-slate-800" />
-                                    <div className="mb-6 h-4 w-1/2 rounded bg-slate-200 dark:bg-slate-800" />
-                                    <div className="mt-auto h-10 w-full rounded-xl bg-slate-200 dark:bg-slate-800" />
+                                    <div className="mb-3 h-3.5 w-24 rounded bg-secondary" />
+                                    <div className="mb-2 h-5 w-4/5 rounded bg-secondary" />
+                                    <div className="mb-4 h-5 w-2/3 rounded bg-secondary" />
+                                    <div className="mb-6 h-4 w-1/2 rounded bg-secondary" />
+                                    <div className="mt-auto h-10 w-full rounded-xl bg-secondary" />
                                 </div>
                             </div>
                         ))}
@@ -131,23 +131,23 @@ const CommunityGallery = () => {
 
                 {/* Error State */}
                 {!loading && error && (
-                    <div className="mx-auto max-w-lg rounded-2xl border border-rose-200 bg-white p-8 text-center shadow-sm dark:border-rose-900/50 dark:bg-slate-900">
-                        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-rose-50 text-rose-600 dark:bg-rose-900/40 dark:text-rose-400">
+                    <div className="mx-auto max-w-lg rounded-2xl border border-rose-500/30 bg-card p-8 text-center shadow-sm">
+                        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400">
                             <AlertCircle className="h-6 w-6" />
                         </span>
 
-                        <h3 className="mt-4 text-lg font-bold text-slate-900 dark:text-white">
+                        <h3 className="mt-4 text-lg font-bold text-heading">
                             Could not load completed events
                         </h3>
 
-                        <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
+                        <p className="mt-1.5 text-sm text-foreground">
                             {error}
                         </p>
 
                         <button
                             type="button"
                             onClick={handleRetry}
-                            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#269b90] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#20877e]"
+                            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 dark:text-[#101B17]"
                         >
                             <RefreshCw className="h-4 w-4" />
                             Try Again
@@ -157,16 +157,16 @@ const CommunityGallery = () => {
 
                 {/* Empty State */}
                 {!loading && !error && pastEvents.length === 0 && (
-                    <div className="mx-auto max-w-lg rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-teal-50 text-[#159b7d] dark:bg-teal-900/30 dark:text-teal-300">
+                    <div className="mx-auto max-w-lg rounded-2xl border border-border bg-card p-10 text-center shadow-sm">
+                        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-secondary text-primary">
                             <History className="h-6 w-6" />
                         </span>
 
-                        <h3 className="mt-4 text-lg font-bold text-slate-900 dark:text-white">
+                        <h3 className="mt-4 text-lg font-bold text-heading">
                             No Completed Events Yet
                         </h3>
 
-                        <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
+                        <p className="mt-1.5 text-sm text-foreground">
                             Past events will appear here automatically once
                             scheduled drives are completed.
                         </p>

@@ -124,23 +124,23 @@ const AllEvents = ({
           : "Upcoming Community Events";
 
     return (
-        <section className="w-full bg-white px-4 py-14 transition-colors duration-300 dark:bg-slate-900 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <section className="w-full bg-card/50 px-4 py-14 transition-colors duration-300 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
             <div className="mx-auto w-full max-w-7xl">
                 {/* Section Header */}
                 <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
                     <div>
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eaf7f4] px-3 py-1 text-xs font-semibold text-[#159b7d] dark:bg-teal-900/30 dark:text-teal-300">
-                            <Sparkles className="h-3.5 w-3.5" />
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-xs font-semibold text-primary">
+                            <Sparkles className="h-3.5 w-3.5 text-accent" />
                             {activeCategory
                                 ? activeCategory.name
                                 : "Active Initiatives"}
                         </span>
 
-                        <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-3xl lg:text-4xl">
+                        <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight text-heading sm:text-3xl lg:text-4xl">
                             {headingTitle}
                         </h2>
 
-                        <p className="mt-2 max-w-2xl text-sm text-slate-500 dark:text-slate-400">
+                        <p className="mt-2 max-w-2xl text-sm text-foreground">
                             Join upcoming grassroots drives happening across your
                             neighborhood. Only future and today&apos;s active
                             events are shown.
@@ -149,7 +149,7 @@ const AllEvents = ({
 
                     <Link
                         href="/add-events"
-                        className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#269b90] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#20877e]"
+                        className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-90 dark:text-[#101B17]"
                     >
                         <Plus className="h-4 w-4" />
                         Create Event
@@ -162,8 +162,8 @@ const AllEvents = ({
                         href="/events"
                         className={`rounded-full px-4 py-1.5 text-xs font-semibold transition sm:text-sm ${
                             !categorySlug
-                                ? "bg-[#269b90] text-white shadow-sm"
-                                : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-teal-300 hover:text-[#159b7d] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-teal-700 dark:hover:text-teal-300"
+                                ? "bg-primary text-white shadow-sm dark:text-[#101B17]"
+                                : "border border-border bg-card text-foreground hover:border-primary hover:text-primary"
                         }`}
                     >
                         All Events
@@ -178,8 +178,8 @@ const AllEvents = ({
                                 href={`/category/${item.slug}`}
                                 className={`rounded-full px-4 py-1.5 text-xs font-semibold transition sm:text-sm ${
                                     isActive
-                                        ? "bg-[#269b90] text-white shadow-sm"
-                                        : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-teal-300 hover:text-[#159b7d] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-teal-700 dark:hover:text-teal-300"
+                                        ? "bg-primary text-white shadow-sm dark:text-[#101B17]"
+                                        : "border border-border bg-card text-foreground hover:border-primary hover:text-primary"
                                 }`}
                             >
                                 {item.name}
@@ -198,15 +198,15 @@ const AllEvents = ({
                         {Array.from({ length: 6 }).map((_, index) => (
                             <div
                                 key={index}
-                                className="flex h-[380px] animate-pulse flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white dark:border-slate-700/80 dark:bg-slate-800/60"
+                                className="flex h-[380px] animate-pulse flex-col overflow-hidden rounded-2xl border border-border bg-card"
                             >
-                                <div className="h-48 w-full bg-slate-200 dark:bg-slate-700" />
+                                <div className="h-48 w-full bg-secondary" />
                                 <div className="flex flex-1 flex-col p-5">
-                                    <div className="mb-3 h-3.5 w-24 rounded bg-slate-200 dark:bg-slate-700" />
-                                    <div className="mb-2 h-5 w-4/5 rounded bg-slate-200 dark:bg-slate-700" />
-                                    <div className="mb-4 h-5 w-2/3 rounded bg-slate-200 dark:bg-slate-700" />
-                                    <div className="mb-6 h-4 w-1/2 rounded bg-slate-200 dark:bg-slate-700" />
-                                    <div className="mt-auto h-10 w-full rounded-xl bg-slate-200 dark:bg-slate-700" />
+                                    <div className="mb-3 h-3.5 w-24 rounded bg-secondary" />
+                                    <div className="mb-2 h-5 w-4/5 rounded bg-secondary" />
+                                    <div className="mb-4 h-5 w-2/3 rounded bg-secondary" />
+                                    <div className="mb-6 h-4 w-1/2 rounded bg-secondary" />
+                                    <div className="mt-auto h-10 w-full rounded-xl bg-secondary" />
                                 </div>
                             </div>
                         ))}
@@ -215,23 +215,23 @@ const AllEvents = ({
 
                 {/* Error State */}
                 {!loading && error && (
-                    <div className="mx-auto max-w-lg rounded-2xl border border-rose-200 bg-rose-50/70 p-8 text-center dark:border-rose-900/50 dark:bg-rose-950/30">
-                        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-rose-100 text-rose-600 dark:bg-rose-900/50 dark:text-rose-400">
+                    <div className="mx-auto max-w-lg rounded-2xl border border-rose-500/30 bg-card p-8 text-center">
+                        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400">
                             <AlertCircle className="h-6 w-6" />
                         </span>
 
-                        <h3 className="mt-4 text-lg font-bold text-slate-900 dark:text-white">
+                        <h3 className="mt-4 text-lg font-bold text-heading">
                             Could not load upcoming events
                         </h3>
 
-                        <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
+                        <p className="mt-1.5 text-sm text-foreground">
                             {error}
                         </p>
 
                         <button
                             type="button"
                             onClick={handleRetry}
-                            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#269b90] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#20877e]"
+                            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 dark:text-[#101B17]"
                         >
                             <RefreshCw className="h-4 w-4" />
                             Try Again
@@ -241,12 +241,12 @@ const AllEvents = ({
 
                 {/* Empty State */}
                 {!loading && !error && events.length === 0 && (
-                    <div className="mx-auto max-w-lg rounded-2xl border border-slate-200 bg-slate-50/70 p-10 text-center dark:border-slate-800 dark:bg-slate-800/40">
-                        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-teal-50 text-[#159b7d] dark:bg-teal-900/30 dark:text-teal-300">
+                    <div className="mx-auto max-w-lg rounded-2xl border border-border bg-card p-10 text-center">
+                        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-secondary text-primary">
                             <CalendarX2 className="h-6 w-6" />
                         </span>
 
-                        <h3 className="mt-4 text-lg font-bold text-slate-900 dark:text-white">
+                        <h3 className="mt-4 text-lg font-bold text-heading">
                             {activeCategory
                                 ? `No Upcoming ${activeCategory.name} Events`
                                 : categorySlug
@@ -254,7 +254,7 @@ const AllEvents = ({
                                   : "No Upcoming Events Yet"}
                         </h3>
 
-                        <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
+                        <p className="mt-1.5 text-sm text-foreground">
                             {activeCategory
                                 ? `There are currently no upcoming ${activeCategory.name.toLowerCase()} events scheduled.`
                                 : "There are currently no scheduled future events. Be the first to organize a community drive!"}
@@ -264,7 +264,7 @@ const AllEvents = ({
                             {categorySlug && (
                                 <Link
                                     href="/events"
-                                    className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                                    className="inline-flex items-center gap-2 rounded-xl border border-border bg-secondary px-5 py-2.5 text-sm font-semibold text-heading transition hover:border-primary hover:text-primary"
                                 >
                                     View All Events
                                 </Link>
@@ -272,7 +272,7 @@ const AllEvents = ({
 
                             <Link
                                 href="/add-events"
-                                className="inline-flex items-center gap-2 rounded-xl bg-[#269b90] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#20877e]"
+                                className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 dark:text-[#101B17]"
                             >
                                 <Plus className="h-4 w-4" />
                                 Create an Event
@@ -310,7 +310,7 @@ const AllEvents = ({
                             <div className="mt-10 text-center">
                                 <Link
                                     href="/events"
-                                    className="inline-flex items-center gap-2 rounded-xl border border-teal-200 bg-teal-50 px-6 py-3 text-sm font-semibold text-[#159b7d] transition hover:bg-[#269b90] hover:text-white dark:border-teal-800 dark:bg-teal-900/30 dark:text-teal-300 dark:hover:bg-[#269b90] dark:hover:text-white"
+                                    className="inline-flex items-center gap-2 rounded-xl border border-border bg-secondary px-6 py-3 text-sm font-semibold text-primary transition hover:bg-primary hover:text-white dark:hover:text-[#101B17]"
                                 >
                                     View All Events
                                     <ArrowRight className="h-4 w-4" />

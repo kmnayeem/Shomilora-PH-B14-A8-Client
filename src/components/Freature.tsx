@@ -20,11 +20,9 @@ const bentoFeatures = [
         icon: CalendarPlus,
         tag: "Organize",
         span: "lg:col-span-2",
-        cardBg: "bg-gradient-to-br from-emerald-50/80 via-white to-teal-50/60 dark:from-emerald-950/30 dark:via-slate-900 dark:to-teal-950/25",
-        iconWrap:
-            "bg-emerald-100/90 text-emerald-700 group-hover:bg-emerald-600 group-hover:text-white dark:bg-emerald-900/40 dark:text-emerald-300 dark:group-hover:bg-emerald-500 dark:group-hover:text-slate-950",
-        badgeClass:
-            "bg-emerald-100/70 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300",
+        cardTone: "bg-card",
+        iconTone:
+            "bg-secondary text-primary group-hover:bg-primary group-hover:text-white dark:group-hover:text-[#101B17]",
     },
     {
         title: "Join Events",
@@ -33,11 +31,9 @@ const bentoFeatures = [
         icon: Users,
         tag: "Participate",
         span: "lg:col-span-1",
-        cardBg: "bg-white dark:bg-slate-900",
-        iconWrap:
-            "bg-teal-100/80 text-teal-700 group-hover:bg-teal-600 group-hover:text-white dark:bg-teal-900/40 dark:text-teal-300 dark:group-hover:bg-teal-500 dark:group-hover:text-slate-950",
-        badgeClass:
-            "bg-teal-50 text-teal-700 dark:bg-teal-900/30 dark:text-teal-300",
+        cardTone: "bg-card",
+        iconTone:
+            "bg-secondary text-primary group-hover:bg-primary group-hover:text-white dark:group-hover:text-[#101B17]",
     },
     {
         title: "Community Support",
@@ -46,11 +42,9 @@ const bentoFeatures = [
         icon: HeartHandshake,
         tag: "Support",
         span: "lg:col-span-1",
-        cardBg: "bg-[#f4faf7] dark:bg-slate-900/90",
-        iconWrap:
-            "bg-green-100/90 text-green-700 group-hover:bg-green-600 group-hover:text-white dark:bg-green-900/40 dark:text-green-300 dark:group-hover:bg-green-500 dark:group-hover:text-slate-950",
-        badgeClass:
-            "bg-green-100/70 text-green-700 dark:bg-green-900/30 dark:text-green-300",
+        cardTone: "bg-secondary/45",
+        iconTone:
+            "bg-card text-primary group-hover:bg-primary group-hover:text-white dark:group-hover:text-[#101B17]",
     },
     {
         title: "Local Opportunities",
@@ -59,11 +53,9 @@ const bentoFeatures = [
         icon: MapPin,
         tag: "Nearby",
         span: "lg:col-span-1",
-        cardBg: "bg-[#f6fbf9] dark:bg-slate-900/90",
-        iconWrap:
-            "bg-cyan-100/80 text-cyan-700 group-hover:bg-cyan-600 group-hover:text-white dark:bg-cyan-900/40 dark:text-cyan-300 dark:group-hover:bg-cyan-500 dark:group-hover:text-slate-950",
-        badgeClass:
-            "bg-cyan-50 text-cyan-700 dark:bg-cyan-900/30 dark:text-cyan-300",
+        cardTone: "bg-secondary/45",
+        iconTone:
+            "bg-card text-primary group-hover:bg-primary group-hover:text-white dark:group-hover:text-[#101B17]",
     },
     {
         title: "Track Your Impact",
@@ -72,11 +64,9 @@ const bentoFeatures = [
         icon: ChartNoAxesCombined,
         tag: "Impact",
         span: "lg:col-span-1",
-        cardBg: "bg-white dark:bg-slate-900",
-        iconWrap:
-            "bg-amber-100/80 text-amber-700 group-hover:bg-amber-500 group-hover:text-white dark:bg-amber-900/40 dark:text-amber-300 dark:group-hover:bg-amber-400 dark:group-hover:text-slate-950",
-        badgeClass:
-            "bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300",
+        cardTone: "bg-card",
+        iconTone:
+            "bg-accent/20 text-accent group-hover:bg-accent group-hover:text-[#101B17]",
     },
     {
         title: "Secure Platform",
@@ -85,36 +75,34 @@ const bentoFeatures = [
         icon: ShieldCheck,
         tag: "Trusted",
         span: "lg:col-span-2",
-        cardBg: "bg-gradient-to-br from-teal-50/75 via-white to-emerald-50/75 dark:from-teal-950/30 dark:via-slate-900 dark:to-emerald-950/25",
-        iconWrap:
-            "bg-indigo-100/80 text-indigo-700 group-hover:bg-indigo-600 group-hover:text-white dark:bg-indigo-900/40 dark:text-indigo-300 dark:group-hover:bg-indigo-500 dark:group-hover:text-slate-950",
-        badgeClass:
-            "bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300",
+        cardTone: "bg-card",
+        iconTone:
+            "bg-secondary text-primary group-hover:bg-primary group-hover:text-white dark:group-hover:text-[#101B17]",
     },
 ];
 
 const Feature = () => {
     return (
-        <section className="relative overflow-hidden bg-[#f7faf8] px-4 py-16 transition-colors duration-300 dark:bg-slate-950 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        <section className="relative overflow-hidden bg-background px-4 py-16 transition-colors duration-300 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
             {/* Subtle Ambient Glow */}
             <div
                 aria-hidden="true"
-                className="pointer-events-none absolute left-1/2 top-0 -z-10 h-72 w-[40rem] -translate-x-1/2 rounded-full bg-emerald-200/35 blur-[120px] dark:bg-teal-900/20"
+                className="pointer-events-none absolute left-1/2 top-0 -z-10 h-72 w-[40rem] -translate-x-1/2 rounded-full bg-primary/10 blur-[120px]"
             />
 
             <div className="mx-auto w-full max-w-7xl">
                 {/* Section Header */}
                 <div className="mx-auto mb-12 max-w-2xl text-center">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#159b7d] dark:border-teal-800/70 dark:bg-teal-900/30 dark:text-teal-300">
-                        <Sparkles className="h-3.5 w-3.5" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
+                        <Sparkles className="h-3.5 w-3.5 text-accent" />
                         Platform Features
                     </span>
 
-                    <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+                    <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-heading sm:text-4xl">
                         Built for Meaningful Community Action
                     </h2>
 
-                    <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
+                    <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-foreground sm:text-base">
                         Everything citizens and organizers need to launch local
                         initiatives, mobilize volunteers, and create lasting
                         neighborhood impact.
@@ -129,30 +117,28 @@ const Feature = () => {
                         return (
                             <div
                                 key={feature.title}
-                                className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-emerald-100/90 p-6 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-teal-200 hover:shadow-xl hover:shadow-emerald-900/5 dark:border-slate-800 dark:hover:border-teal-800 sm:p-7 ${feature.cardBg} ${feature.span}`}
+                                className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-border p-6 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-primary hover:shadow-xl sm:p-7 ${feature.cardTone} ${feature.span}`}
                             >
                                 {/* Top Row: Icon + Tag */}
                                 <div className="mb-6 flex items-center justify-between gap-3">
                                     <div
-                                        className={`flex h-12 w-12 items-center justify-center rounded-2xl transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 ${feature.iconWrap}`}
+                                        className={`flex h-12 w-12 items-center justify-center rounded-2xl transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 ${feature.iconTone}`}
                                     >
                                         <Icon size={24} strokeWidth={1.8} />
                                     </div>
 
-                                    <span
-                                        className={`rounded-full px-3 py-1 text-xs font-semibold ${feature.badgeClass}`}
-                                    >
+                                    <span className="rounded-full border border-border bg-secondary px-3 py-1 text-xs font-semibold text-primary">
                                         {feature.tag}
                                     </span>
                                 </div>
 
                                 {/* Title & Description */}
                                 <div>
-                                    <h3 className="text-lg font-bold tracking-tight text-slate-900 transition-colors group-hover:text-[#159b7d] dark:text-white dark:group-hover:text-teal-300">
+                                    <h3 className="text-lg font-bold tracking-tight text-heading transition-colors group-hover:text-primary">
                                         {feature.title}
                                     </h3>
 
-                                    <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                                    <p className="mt-2.5 text-sm leading-relaxed text-foreground">
                                         {feature.description}
                                     </p>
                                 </div>
@@ -162,13 +148,13 @@ const Feature = () => {
                 </div>
 
                 {/* Bottom CTA */}
-                <div className="mt-12 overflow-hidden rounded-3xl border border-emerald-200/80 bg-gradient-to-r from-emerald-50 via-white to-teal-50 p-8 shadow-sm dark:border-slate-800 dark:from-slate-900 dark:via-slate-900 dark:to-teal-950/40 sm:p-10">
+                <div className="mt-12 overflow-hidden rounded-3xl border border-border bg-secondary/60 p-8 shadow-sm transition-colors duration-300 sm:p-10">
                     <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
                         <div className="max-w-2xl">
-                            <h3 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+                            <h3 className="text-2xl font-extrabold tracking-tight text-heading sm:text-3xl">
                                 Your Community Needs You.
                             </h3>
-                            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+                            <p className="mt-2 text-sm leading-relaxed text-foreground sm:text-base">
                                 Be the reason someone smiles today. Find an
                                 event and start making a difference.
                             </p>
@@ -176,7 +162,7 @@ const Feature = () => {
 
                         <Link
                             href="/events"
-                            className="group inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#269b90] px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-teal-600/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#20877e] hover:shadow-lg"
+                            className="group inline-flex shrink-0 items-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-semibold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90 hover:shadow-lg dark:text-[#101B17]"
                         >
                             Explore Events
                             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

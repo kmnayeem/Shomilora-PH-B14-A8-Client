@@ -708,29 +708,29 @@ const AddEventPage = () => {
 
   if (isPending || !user) {
     return (
-      <div className="flex min-h-[70vh] items-center justify-center bg-[#f5f7fa] dark:bg-slate-950">
-        <Loader2 className="h-8 w-8 animate-spin text-[#269b90]" />
+      <div className="flex min-h-[70vh] items-center justify-center bg-background">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#f5f7fa] px-4 py-10 flex justify-center items-start transition-colors duration-300 dark:bg-slate-950">
+    <div className="min-h-screen bg-background px-4 py-10 flex justify-center items-start transition-colors duration-300">
 
-      <div className="w-full max-w-[620px] rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-lg dark:border-slate-800 dark:bg-slate-900">
+      <div className="w-full max-w-[620px] rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-lg">
 
         <div className="mb-6">
 
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eaf7f4] px-3 py-1 text-[11px] font-semibold text-[#248f83] dark:bg-teal-900/30 dark:text-teal-300">
-            <Sparkles className="h-3.5 w-3.5" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-[11px] font-semibold text-primary">
+            <Sparkles className="h-3.5 w-3.5 text-accent" />
             Social Service Drive
           </span>
 
-          <h1 className="mt-2 text-2xl font-bold text-[#171923] dark:text-white">
+          <h1 className="mt-2 text-2xl font-bold text-heading">
             Create a Community Event
           </h1>
 
-          <p className="mt-1 text-sm text-gray-500 dark:text-slate-400">
+          <p className="mt-1 text-sm text-foreground">
             Organize a local relief effort, environmental cleanup,
             or community support drive.
           </p>
@@ -740,8 +740,8 @@ const AddEventPage = () => {
         <form onSubmit={handleSubmit} className="space-y-5">
 
           <div>
-            <label className="mb-2 block text-xs font-semibold text-gray-800 dark:text-slate-200">
-              Event Title <span className="text-red-500">*</span>
+            <label className="mb-2 block text-xs font-semibold text-heading">
+              Event Title <span className="text-rose-500">*</span>
             </label>
 
             <input
@@ -749,21 +749,21 @@ const AddEventPage = () => {
               name="title"
               placeholder="Enter event title"
               required
-              className="w-full rounded-xl border border-gray-200 bg-[#f8f9fb] px-3 py-3 text-sm text-gray-900 outline-none focus:border-[#269b90] dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-400"
+              className="w-full rounded-xl border border-border bg-elevated px-3 py-3 text-sm text-heading outline-none placeholder:text-foreground/60 focus:border-primary focus:ring-2 focus:ring-primary/15"
             />
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
 
             <div>
-              <label className="mb-2 block text-xs font-semibold text-gray-800 dark:text-slate-200">
-                Event Type <span className="text-red-500">*</span>
+              <label className="mb-2 block text-xs font-semibold text-heading">
+                Event Type <span className="text-rose-500">*</span>
               </label>
 
               <select
                 value={eventType}
                 onChange={(e) => setEventType(e.target.value)}
-                className="w-full rounded-xl border border-gray-200 bg-[#f8f9fb] px-3 py-3 text-sm text-gray-900 outline-none focus:border-[#269b90] dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="w-full rounded-xl border border-border bg-elevated px-3 py-3 text-sm text-heading outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
               >
                 {eventTypes.map((type) => (
                   <option key={type} value={type}>
@@ -774,8 +774,8 @@ const AddEventPage = () => {
             </div>
 
             <div>
-              <label className="mb-2 block text-xs font-semibold text-gray-800 dark:text-slate-200">
-                Event Date <span className="text-red-500">*</span>
+              <label className="mb-2 block text-xs font-semibold text-heading">
+                Event Date <span className="text-rose-500">*</span>
               </label>
 
               <input
@@ -785,10 +785,10 @@ const AddEventPage = () => {
                 required
                 value={eventDate}
                 onChange={(e) => setEventDate(e.target.value)}
-                className="w-full rounded-xl border border-gray-200 bg-[#f8f9fb] px-3 py-3 text-sm text-gray-900 outline-none focus:border-[#269b90] dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="w-full rounded-xl border border-border bg-elevated px-3 py-3 text-sm text-heading outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
               />
 
-              <p className="mt-1 text-[11px] text-gray-400 dark:text-slate-500">
+              <p className="mt-1 text-[11px] text-foreground">
                 Dates must be today or later.
               </p>
             </div>
@@ -796,30 +796,30 @@ const AddEventPage = () => {
           </div>
 
           <div>
-            <label className="mb-2 block text-xs font-semibold text-gray-800 dark:text-slate-200">
-              Location / Venue <span className="text-red-500">*</span>
+            <label className="mb-2 block text-xs font-semibold text-heading">
+              Location / Venue <span className="text-rose-500">*</span>
             </label>
 
             <div className="relative">
-              <MapPin className="absolute left-3 top-3.5 h-4 w-4 text-gray-400" />
+              <MapPin className="absolute left-3 top-3.5 h-4 w-4 text-foreground" />
 
               <input
                 type="text"
                 name="location"
                 placeholder="Enter event location"
                 required
-                className="w-full rounded-xl border border-gray-200 bg-[#f8f9fb] py-3 pl-10 pr-3 text-sm text-gray-900 outline-none focus:border-[#269b90] dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-400"
+                className="w-full rounded-xl border border-border bg-elevated py-3 pl-10 pr-3 text-sm text-heading outline-none placeholder:text-foreground/60 focus:border-primary focus:ring-2 focus:ring-primary/15"
               />
             </div>
           </div>
 
           <div>
-            <label className="mb-2 block text-xs font-semibold text-gray-800 dark:text-slate-200">
-              Thumbnail Image URL <span className="text-red-500">*</span>
+            <label className="mb-2 block text-xs font-semibold text-heading">
+              Thumbnail Image URL <span className="text-rose-500">*</span>
             </label>
 
             <div className="relative">
-              <ImageIcon className="absolute left-3 top-3.5 h-4 w-4 text-gray-400" />
+              <ImageIcon className="absolute left-3 top-3.5 h-4 w-4 text-foreground" />
 
               <input
                 type="url"
@@ -828,7 +828,7 @@ const AddEventPage = () => {
                 onChange={(e) => setThumbnail(e.target.value)}
                 placeholder="https://images.unsplash.com/..."
                 required
-                className="w-full rounded-xl border border-gray-200 bg-[#f8f9fb] py-3 pl-10 pr-3 text-sm text-gray-900 outline-none focus:border-[#269b90] dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-400"
+                className="w-full rounded-xl border border-border bg-elevated py-3 pl-10 pr-3 text-sm text-heading outline-none placeholder:text-foreground/60 focus:border-primary focus:ring-2 focus:ring-primary/15"
               />
             </div>
 
@@ -844,10 +844,10 @@ const AddEventPage = () => {
                     key={preset.label}
                     type="button"
                     onClick={() => setThumbnail(presetUrl)}
-                    className={`transition hover:text-[#269b90] dark:hover:text-teal-300 ${
+                    className={`transition hover:text-primary ${
                       thumbnail === presetUrl
-                        ? "font-semibold text-[#269b90] dark:text-teal-300"
-                        : "text-[#579d96] dark:text-teal-400"
+                        ? "font-semibold text-primary"
+                        : "text-foreground"
                     }`}
                   >
                     {preset.label}
@@ -860,14 +860,14 @@ const AddEventPage = () => {
               <img
                 src={thumbnail}
                 alt="Event thumbnail preview"
-                className="mt-3 h-36 w-full rounded-xl border border-gray-200 object-cover dark:border-slate-700"
+                className="mt-3 h-36 w-full rounded-xl border border-border object-cover"
               />
             )}
           </div>
 
           <div>
-            <label className="mb-2 block text-xs font-semibold text-gray-800 dark:text-slate-200">
-              Event Description <span className="text-red-500">*</span>
+            <label className="mb-2 block text-xs font-semibold text-heading">
+              Event Description <span className="text-rose-500">*</span>
             </label>
 
             <textarea
@@ -875,19 +875,19 @@ const AddEventPage = () => {
               rows={5}
               placeholder="Write about your community event..."
               required
-              className="w-full rounded-xl border border-gray-200 bg-[#f8f9fb] px-3 py-3 text-sm text-gray-900 outline-none focus:border-[#269b90] dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-400"
+              className="w-full rounded-xl border border-border bg-elevated px-3 py-3 text-sm text-heading outline-none placeholder:text-foreground/60 focus:border-primary focus:ring-2 focus:ring-primary/15"
             />
           </div>
 
-          <div className="rounded-xl border border-gray-200 bg-[#f8f9fb] px-3 py-3 dark:border-slate-700 dark:bg-slate-800">
+          <div className="rounded-xl border border-border bg-elevated px-3 py-3">
 
             <div className="flex items-center justify-between gap-2">
 
               <label
                 htmlFor="organizerEmail"
-                className="flex items-center gap-2 text-xs text-gray-500 dark:text-slate-400"
+                className="flex items-center gap-2 text-xs text-foreground"
               >
-                <Mail className="h-4 w-4" />
+                <Mail className="h-4 w-4 text-primary" />
                 Organizer Email:
               </label>
 
@@ -896,7 +896,7 @@ const AddEventPage = () => {
                 type="email"
                 value={user?.email || ""}
                 readOnly
-                className="min-w-0 flex-1 bg-transparent text-right text-xs font-medium text-gray-700 outline-none dark:text-slate-200"
+                className="min-w-0 flex-1 bg-transparent text-right text-xs font-medium text-heading outline-none"
               />
 
             </div>
@@ -904,14 +904,14 @@ const AddEventPage = () => {
           </div>
 
           {error && (
-            <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300">
+            <div className="flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-600 dark:text-rose-400">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
           )}
 
           {success && (
-            <div className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700 dark:border-emerald-900/50 dark:bg-emerald-950/40 dark:text-emerald-300">
+            <div className="flex items-start gap-2 rounded-xl border border-primary/30 bg-secondary px-4 py-3 text-sm text-primary">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{success}</span>
             </div>
@@ -920,7 +920,7 @@ const AddEventPage = () => {
           <button
             type="submit"
             disabled={loading || isPending}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#269b90] py-3 text-sm font-semibold text-white transition hover:bg-[#20877e] disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-60 dark:text-[#090909]"
           >
             {loading ? (
               <>

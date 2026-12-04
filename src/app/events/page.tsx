@@ -2,7 +2,7 @@ import AllEvents from "@/components/AllEvents";
 
 export default function EventsPage() {
     return (
-        <div className="min-h-screen bg-white dark:bg-slate-900">
+        <div className="min-h-screen bg-background">
             <AllEvents />
         </div>
     );

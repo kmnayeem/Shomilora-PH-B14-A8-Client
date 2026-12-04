@@ -250,9 +250,9 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
 
     if (sessionPending || loadingEvent || !user) {
         return (
-            <div className="flex min-h-[70vh] flex-col items-center justify-center gap-3 bg-[#f5f7fa] px-4 dark:bg-slate-950">
-                <Loader2 className="h-9 w-9 animate-spin text-[#269b90]" />
-                <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
+            <div className="flex min-h-[70vh] flex-col items-center justify-center gap-3 bg-background px-4">
+                <Loader2 className="h-9 w-9 animate-spin text-primary" />
+                <p className="text-sm font-medium text-foreground">
                     Loading event editor...
                 </p>
             </div>
@@ -261,26 +261,26 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
 
     if (loadError || !event) {
         return (
-            <div className="flex min-h-[70vh] items-center justify-center bg-[#f5f7fa] px-4 dark:bg-slate-950">
-                <div className="w-full max-w-md rounded-2xl border border-rose-200 bg-white p-8 text-center shadow-sm dark:border-rose-900/50 dark:bg-slate-900">
+            <div className="flex min-h-[70vh] items-center justify-center bg-background px-4">
+                <div className="w-full max-w-md rounded-2xl border border-rose-500/30 bg-card p-8 text-center shadow-sm">
                     <AlertCircle className="mx-auto h-10 w-10 text-rose-500" />
-                    <h2 className="mt-4 text-xl font-bold text-slate-900 dark:text-white">
+                    <h2 className="mt-4 text-xl font-bold text-heading">
                         Unable to Load Event
                     </h2>
-                    <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                    <p className="mt-2 text-sm text-foreground">
                         {loadError || "Event could not be found."}
                     </p>
                     <div className="mt-6 flex items-center justify-center gap-3">
                         <Link
                             href="/events"
-                            className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                            className="rounded-xl border border-border bg-secondary px-4 py-2.5 text-sm font-semibold text-heading transition hover:border-primary hover:text-primary"
                         >
                             Back to Events
                         </Link>
                         <button
                             type="button"
                             onClick={handleRetry}
-                            className="rounded-xl bg-[#269b90] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#20877e]"
+                            className="rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 dark:text-[#090909]"
                         >
                             Try Again
                         </button>
@@ -292,18 +292,18 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
 
     if (!isOwner) {
         return (
-            <div className="flex min-h-[70vh] items-center justify-center bg-[#f5f7fa] px-4 dark:bg-slate-950">
-                <div className="w-full max-w-md rounded-2xl border border-amber-200 bg-white p-8 text-center shadow-sm dark:border-amber-900/50 dark:bg-slate-900">
-                    <ShieldAlert className="mx-auto h-10 w-10 text-amber-500" />
-                    <h2 className="mt-4 text-xl font-bold text-slate-900 dark:text-white">
+            <div className="flex min-h-[70vh] items-center justify-center bg-background px-4">
+                <div className="w-full max-w-md rounded-2xl border border-accent/40 bg-card p-8 text-center shadow-sm">
+                    <ShieldAlert className="mx-auto h-10 w-10 text-accent" />
+                    <h2 className="mt-4 text-xl font-bold text-heading">
                         Access Restricted
                     </h2>
-                    <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                    <p className="mt-2 text-sm text-foreground">
                         Only the event creator can edit or delete this event.
                     </p>
                     <Link
                         href={`/events/${resolvedId}`}
-                        className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#269b90] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#20877e]"
+                        className="mt-6 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 dark:text-[#090909]"
                     >
                         <ArrowLeft className="h-4 w-4" />
                         Back to Event Details
@@ -314,29 +314,29 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
     }
 
     return (
-        <div className="min-h-screen bg-[#f5f7fa] px-4 py-10 transition-colors duration-300 dark:bg-slate-950">
+        <div className="min-h-screen bg-background px-4 py-10 transition-colors duration-300">
             <div className="mx-auto w-full max-w-[620px]">
                 <Link
                     href={`/events/${resolvedId}`}
-                    className="mb-4 inline-flex items-center gap-2 text-sm font-semibold text-slate-600 transition hover:text-[#159b7d] dark:text-slate-300 dark:hover:text-teal-400"
+                    className="mb-4 inline-flex items-center gap-2 text-sm font-semibold text-foreground transition hover:text-primary"
                 >
                     <ArrowLeft className="h-4 w-4" />
                     Back to Event Details
                 </Link>
 
-                <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-lg dark:border-slate-800 dark:bg-slate-900 sm:p-8">
+                <div className="rounded-2xl border border-border bg-card p-6 shadow-lg sm:p-8">
                     {/* Header */}
                     <div className="mb-7">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eaf7f4] px-3 py-1 text-xs font-semibold text-[#269b90] dark:bg-teal-900/30 dark:text-teal-300">
-                            <Sparkles className="h-3.5 w-3.5" />
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-xs font-semibold text-primary">
+                            <Sparkles className="h-3.5 w-3.5 text-accent" />
                             Social Service Drive
                         </span>
 
-                        <h1 className="mt-3 text-2xl font-bold text-gray-900 dark:text-white">
+                        <h1 className="mt-3 text-2xl font-bold text-heading">
                             Update Community Event
                         </h1>
 
-                        <p className="mt-1 text-sm text-gray-500 dark:text-slate-400">
+                        <p className="mt-1 text-sm text-foreground">
                             Update your event information and details.
                         </p>
                     </div>
@@ -346,9 +346,9 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
                         <div>
                             <label
                                 htmlFor="update-title"
-                                className="mb-2 block text-xs font-semibold text-gray-800 dark:text-slate-200"
+                                className="mb-2 block text-xs font-semibold text-heading"
                             >
-                                Event Title <span className="text-red-500">*</span>
+                                Event Title <span className="text-rose-500">*</span>
                             </label>
 
                             <input
@@ -358,7 +358,7 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
                                 onChange={(e) => setTitle(e.target.value)}
                                 placeholder="Enter event title"
                                 required
-                                className="w-full rounded-xl border border-gray-200 bg-[#f8f9fb] px-3 py-3 text-sm text-gray-900 outline-none transition focus:border-[#269b90] focus:ring-2 focus:ring-[#269b90]/10 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                                className="w-full rounded-xl border border-border bg-elevated px-3 py-3 text-sm text-heading outline-none placeholder:text-foreground/60 transition focus:border-primary focus:ring-2 focus:ring-primary/15"
                             />
                         </div>
 
@@ -367,9 +367,9 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
                             <div>
                                 <label
                                     htmlFor="update-type"
-                                    className="mb-2 block text-xs font-semibold text-gray-800 dark:text-slate-200"
+                                    className="mb-2 block text-xs font-semibold text-heading"
                                 >
-                                    Event Type <span className="text-red-500">*</span>
+                                    Event Type <span className="text-rose-500">*</span>
                                 </label>
 
                                 <select
@@ -377,7 +377,7 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
                                     value={type}
                                     onChange={(e) => setType(e.target.value)}
                                     required
-                                    className="w-full rounded-xl border border-gray-200 bg-[#f8f9fb] px-3 py-3 text-sm text-gray-900 outline-none transition focus:border-[#269b90] focus:ring-2 focus:ring-[#269b90]/10 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                                    className="w-full rounded-xl border border-border bg-elevated px-3 py-3 text-sm text-heading outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15"
                                 >
                                     {eventTypes.map((item) => (
                                         <option key={item.slug} value={item.name}>
@@ -390,9 +390,9 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
                             <div>
                                 <label
                                     htmlFor="update-date"
-                                    className="mb-2 block text-xs font-semibold text-gray-800 dark:text-slate-200"
+                                    className="mb-2 block text-xs font-semibold text-heading"
                                 >
-                                    Event Date <span className="text-red-500">*</span>
+                                    Event Date <span className="text-rose-500">*</span>
                                 </label>
 
                                 <input
@@ -402,10 +402,10 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
                                     min={today}
                                     onChange={(e) => setDate(e.target.value)}
                                     required
-                                    className="w-full rounded-xl border border-gray-200 bg-[#f8f9fb] px-3 py-3 text-sm text-gray-900 outline-none transition focus:border-[#269b90] focus:ring-2 focus:ring-[#269b90]/10 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                                    className="w-full rounded-xl border border-border bg-elevated px-3 py-3 text-sm text-heading outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15"
                                 />
 
-                                <p className="mt-1 text-[11px] text-gray-400 dark:text-slate-500">
+                                <p className="mt-1 text-[11px] text-foreground">
                                     Dates must be today or later.
                                 </p>
                             </div>
@@ -415,13 +415,13 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
                         <div>
                             <label
                                 htmlFor="update-location"
-                                className="mb-2 block text-xs font-semibold text-gray-800 dark:text-slate-200"
+                                className="mb-2 block text-xs font-semibold text-heading"
                             >
-                                Location / Venue <span className="text-red-500">*</span>
+                                Location / Venue <span className="text-rose-500">*</span>
                             </label>
 
                             <div className="relative">
-                                <MapPin className="absolute left-3 top-3.5 h-4 w-4 text-gray-400" />
+                                <MapPin className="absolute left-3 top-3.5 h-4 w-4 text-foreground" />
 
                                 <input
                                     id="update-location"
@@ -430,7 +430,7 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
                                     onChange={(e) => setLocation(e.target.value)}
                                     placeholder="Enter event location"
                                     required
-                                    className="w-full rounded-xl border border-gray-200 bg-[#f8f9fb] py-3 pl-10 pr-3 text-sm text-gray-900 outline-none transition focus:border-[#269b90] focus:ring-2 focus:ring-[#269b90]/10 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                                    className="w-full rounded-xl border border-border bg-elevated py-3 pl-10 pr-3 text-sm text-heading outline-none placeholder:text-foreground/60 transition focus:border-primary focus:ring-2 focus:ring-primary/15"
                                 />
                             </div>
                         </div>
@@ -439,14 +439,14 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
                         <div>
                             <label
                                 htmlFor="update-thumbnail"
-                                className="mb-2 block text-xs font-semibold text-gray-800 dark:text-slate-200"
+                                className="mb-2 block text-xs font-semibold text-heading"
                             >
                                 Thumbnail Image URL{" "}
-                                <span className="text-red-500">*</span>
+                                <span className="text-rose-500">*</span>
                             </label>
 
                             <div className="relative">
-                                <ImageIcon className="absolute left-3 top-3.5 h-4 w-4 text-gray-400" />
+                                <ImageIcon className="absolute left-3 top-3.5 h-4 w-4 text-foreground" />
 
                                 <input
                                     id="update-thumbnail"
@@ -458,7 +458,7 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
                                     }}
                                     placeholder="https://images.unsplash.com/..."
                                     required
-                                    className="w-full rounded-xl border border-gray-200 bg-[#f8f9fb] py-3 pl-10 pr-3 text-sm text-gray-900 outline-none transition focus:border-[#269b90] focus:ring-2 focus:ring-[#269b90]/10 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                                    className="w-full rounded-xl border border-border bg-elevated py-3 pl-10 pr-3 text-sm text-heading outline-none placeholder:text-foreground/60 transition focus:border-primary focus:ring-2 focus:ring-primary/15"
                                 />
                             </div>
 
@@ -467,7 +467,7 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
                                     src={thumbnail}
                                     alt="Event preview"
                                     onError={() => setImgPreviewError(true)}
-                                    className="mt-3 h-40 w-full rounded-xl border border-gray-200 object-cover dark:border-slate-700"
+                                    className="mt-3 h-40 w-full rounded-xl border border-border object-cover"
                                 />
                             )}
                         </div>
@@ -476,10 +476,10 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
                         <div>
                             <label
                                 htmlFor="update-description"
-                                className="mb-2 block text-xs font-semibold text-gray-800 dark:text-slate-200"
+                                className="mb-2 block text-xs font-semibold text-heading"
                             >
                                 Event Description{" "}
-                                <span className="text-red-500">*</span>
+                                <span className="text-rose-500">*</span>
                             </label>
 
                             <textarea
@@ -489,18 +489,18 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
                                 rows={5}
                                 placeholder="Write event description..."
                                 required
-                                className="w-full resize-y rounded-xl border border-gray-200 bg-[#f8f9fb] px-3 py-3 text-sm text-gray-900 outline-none transition focus:border-[#269b90] focus:ring-2 focus:ring-[#269b90]/10 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                                className="w-full resize-y rounded-xl border border-border bg-elevated px-3 py-3 text-sm text-heading outline-none placeholder:text-foreground/60 transition focus:border-primary focus:ring-2 focus:ring-primary/15"
                             />
                         </div>
 
                         {/* Organizer Email (read-only) */}
-                        <div className="rounded-xl border border-gray-200 bg-[#f8f9fb] px-3 py-3 dark:border-slate-700 dark:bg-slate-800">
+                        <div className="rounded-xl border border-border bg-elevated px-3 py-3">
                             <div className="flex flex-wrap items-center justify-between gap-2">
                                 <label
                                     htmlFor="update-organizerEmail"
-                                    className="flex items-center gap-2 text-xs text-gray-500 dark:text-slate-400"
+                                    className="flex items-center gap-2 text-xs text-foreground"
                                 >
-                                    <Mail className="h-4 w-4" />
+                                    <Mail className="h-4 w-4 text-primary" />
                                     Organizer Email:
                                 </label>
 
@@ -510,14 +510,14 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
                                     value={event.email || user.email}
                                     readOnly
                                     disabled
-                                    className="min-w-0 flex-1 bg-transparent text-right text-xs font-medium text-gray-700 outline-none dark:text-slate-300"
+                                    className="min-w-0 flex-1 bg-transparent text-right text-xs font-medium text-heading outline-none"
                                 />
                             </div>
                         </div>
 
                         {/* Form Error */}
                         {formError && (
-                            <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300">
+                            <div className="flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-600 dark:text-rose-400">
                                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                                 <span>{formError}</span>
                             </div>
@@ -527,7 +527,7 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
                         <div className="flex flex-col-reverse gap-3 sm:flex-row">
                             <Link
                                 href={`/events/${resolvedId}`}
-                                className="inline-flex w-full items-center justify-center rounded-xl border border-gray-200 py-3 text-sm font-semibold text-gray-600 transition hover:bg-gray-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 sm:w-1/3"
+                                className="inline-flex w-full items-center justify-center rounded-xl border border-border bg-secondary py-3 text-sm font-semibold text-heading transition hover:border-primary sm:w-1/3"
                             >
                                 Cancel
                             </Link>
@@ -535,7 +535,7 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
                             <button
                                 type="submit"
                                 disabled={submitting}
-                                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#269b90] py-3 text-sm font-semibold text-white transition hover:bg-[#20877e] disabled:cursor-not-allowed disabled:opacity-60 sm:flex-1"
+                                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 dark:text-[#090909] sm:flex-1"
                             >
                                 {submitting ? (
                                     <>

@@ -10,7 +10,7 @@ async function CategoryEventsLoader({
     const { slug } = await params;
 
     return (
-        <div className="min-h-screen bg-white dark:bg-slate-900">
+        <div className="min-h-screen bg-background">
             <AllEvents categorySlug={slug} />
         </div>
     );
@@ -24,8 +24,8 @@ export default function CategoryPage({
     return (
         <Suspense
             fallback={
-                <div className="flex min-h-[70vh] items-center justify-center bg-white dark:bg-slate-900">
-                    <Loader2 className="h-9 w-9 animate-spin text-[#269b90]" />
+                <div className="flex min-h-[70vh] items-center justify-center bg-background">
+                    <Loader2 className="h-9 w-9 animate-spin text-primary" />
                 </div>
             }
         >
