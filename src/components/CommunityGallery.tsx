@@ -1,12 +1,21 @@
-
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { AlertCircle, Camera, History, RefreshCw } from "lucide-react";
+import {
+    AlertCircle,
+    CalendarDays,
+    Camera,
+    History,
+    ImageOff,
+    MapPin,
+    RefreshCw,
+} from "lucide-react";
 import EventCard from "@/components/EventCard";
 import {
     API_URL,
     IEvent,
+    findEventType,
+    formatEventDate,
     getEventId,
     getTodayDateString,
     normalizeEventDate,
@@ -203,15 +212,114 @@ const CommunityGallery = () => {
                                 .slice(0, showAll ? pastEvents.length : 6)
                                 .map((event) => {
                                     const eventId = getEventId(event);
+                                    const eventDate = normalizeEventDate(
+                                        event.date
+                                    );
+                                    const isFinished = Boolean(
+                                        eventDate &&
+                                            eventDate < getTodayDateString()
+                                    );
+
+                                    if (!isFinished) {
+                                        return (
+                                            <EventCard
+                                                key={
+                                                    eventId ||
+                                                    `${event.title}-${event.date}`
+                                                }
+                                                event={event}
+                                            />
+                                        );
+                                    }
+
+                                    const matchedType = findEventType(
+                                        event.type
+                                    );
+                                    const typeLabel = matchedType
+                                        ? matchedType.name
+                                        : event.type || "Community";
+                                    const formattedDate = formatEventDate(
+                                        event.date
+                                    );
 
                                     return (
-                                        <EventCard
+                                        <article
                                             key={
                                                 eventId ||
                                                 `${event.title}-${event.date}`
                                             }
-                                            event={event}
-                                        />
+                                            className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card shadow-sm"
+                                        >
+                                            {/* Thumbnail */}
+                                            <div className="relative h-48 w-full shrink-0 overflow-hidden bg-secondary">
+                                                {event.thumbnail ? (
+                                                    <img
+                                                        src={event.thumbnail}
+                                                        alt={event.title}
+                                                        className="h-full w-full object-cover"
+                                                    />
+                                                ) : (
+                                                    <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-secondary text-muted-foreground">
+                                                        <ImageOff className="h-8 w-8" />
+                                                        <span className="text-xs font-medium">
+                                                            No preview available
+                                                        </span>
+                                                    </div>
+                                                )}
+
+                                                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/10" />
+
+                                                {/* Category Badge (non-clickable) */}
+                                                <div className="absolute left-4 top-4">
+                                                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/95 px-3 py-1.5 text-xs font-bold text-gray-800 shadow-md backdrop-blur-md">
+                                                        <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+                                                        {typeLabel}
+                                                    </span>
+                                                </div>
+
+                                                {/* Date Badge */}
+                                                <div className="absolute bottom-3 left-4 flex items-center gap-2 rounded-lg border border-white/20 bg-black/45 px-3 py-2 text-white shadow-md backdrop-blur-md">
+                                                    <CalendarDays className="h-4 w-4" />
+                                                    <span className="text-xs font-semibold">
+                                                        {formattedDate}
+                                                    </span>
+                                                </div>
+                                            </div>
+
+                                            {/* Card Content */}
+                                            <div className="flex flex-1 flex-col p-4">
+                                                <h3 className="mb-1.5 line-clamp-2 min-h-[3rem] text-lg font-bold leading-6 tracking-tight text-heading">
+                                                    {event.title}
+                                                </h3>
+
+                                                <div className="mb-2 flex items-center gap-2 rounded-lg bg-secondary/60 px-3 py-2">
+                                                    <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-primary/10">
+                                                        <MapPin className="h-4 w-4 text-primary" />
+                                                    </div>
+
+                                                    <div className="min-w-0 flex-1">
+                                                        <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                                                            Location
+                                                        </p>
+                                                        <p className="truncate text-sm font-medium text-foreground">
+                                                            {event.location ||
+                                                                "Location not specified"}
+                                                        </p>
+                                                    </div>
+                                                </div>
+
+                                                <div className="mb-2 border-t border-border/70" />
+
+                                                <div className="mt-0 flex items-center">
+                                                    <span
+                                                        aria-label="Event Finished"
+                                                        className="inline-flex min-h-10 flex-1 cursor-default select-none items-center justify-center rounded-lg border border-rose-500/20 bg-rose-500/10 px-3 py-2 text-sm font-semibold text-rose-500"
+                                                    >
+                                                        Event Finished
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </article>
                                     );
                                 })}
                         </div>

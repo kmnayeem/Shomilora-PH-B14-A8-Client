@@ -156,7 +156,7 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
         Boolean(event?.email) &&
         user!.email.trim().toLowerCase() === event!.email.trim().toLowerCase();
 
-    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
         e.preventDefault();
         setFormError("");
 

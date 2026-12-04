@@ -1,4 +1,3 @@
-
 import { authClient } from "./auth-client";
 
 export const getTokenFromClient = async () => {

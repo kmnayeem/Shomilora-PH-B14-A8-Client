@@ -202,6 +202,7 @@ const AddEventPage = () => {
 
       setTimeout(() => {
         router.push("/events");
+        router.refresh();
       }, 1500);
 
     } catch (err) {
