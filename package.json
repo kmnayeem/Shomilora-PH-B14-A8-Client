@@ -9,10 +9,13 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@better-auth/mongo-adapter": "^1.7.29",
     "@gravity-ui/icons": "^2.24.1",
     "@heroui/react": "^3.2.8",
     "@heroui/styles": "^3.2.8",
+    "better-auth": "^1.7.29",
     "lucide-react": "^1.87.0",
+    "mongodb": "^7.10.0",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
