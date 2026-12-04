@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
     AlertCircle,
+    ArrowRight,
     CalendarX2,
     RefreshCw,
     Sparkles,
@@ -23,9 +24,15 @@ import {
 
 interface AllEventsProps {
     categorySlug?: string;
+    maxEvents?: number;
+    showViewAll?: boolean;
 }
 
-const AllEvents = ({ categorySlug }: AllEventsProps) => {
+const AllEvents = ({
+    categorySlug,
+    maxEvents,
+    showViewAll = false,
+}: AllEventsProps) => {
     const { data: session } = useSession();
     const userEmail = session?.user?.email?.toLowerCase() || "";
 
@@ -47,7 +54,12 @@ const AllEvents = ({ categorySlug }: AllEventsProps) => {
 
         async function loadEvents() {
             try {
-                const res = await fetch(`${API_URL}/events`, {
+                const endpoint =
+                    maxEvents === 6 && !categorySlug
+                        ? `${API_URL}/upcoming-events`
+                        : `${API_URL}/events`;
+
+                const res = await fetch(endpoint, {
                     cache: "no-store",
                 });
 
@@ -103,7 +115,7 @@ const AllEvents = ({ categorySlug }: AllEventsProps) => {
         return () => {
             cancelled = true;
         };
-    }, [categorySlug, activeCategory, reloadKey]);
+    }, [categorySlug, activeCategory, maxEvents, reloadKey]);
 
     const headingTitle = activeCategory
         ? `Upcoming ${activeCategory.name} Events`
@@ -271,25 +283,41 @@ const AllEvents = ({ categorySlug }: AllEventsProps) => {
 
                 {/* Events Grid */}
                 {!loading && !error && events.length > 0 && (
-                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                        {events.map((event) => {
-                            const eventId = getEventId(event);
-                            const isOwner =
-                                Boolean(userEmail) &&
-                                event.email?.toLowerCase() === userEmail;
+                    <>
+                        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                            {(maxEvents ? events.slice(0, maxEvents) : events).map(
+                                (event) => {
+                                    const eventId = getEventId(event);
+                                    const isOwner =
+                                        Boolean(userEmail) &&
+                                        event.email?.toLowerCase() === userEmail;
 
-                            return (
-                                <EventCard
-                                    key={
-                                        eventId ||
-                                        `${event.title}-${event.date}`
-                                    }
-                                    event={event}
-                                    isOwner={isOwner}
-                                />
-                            );
-                        })}
-                    </div>
+                                    return (
+                                        <EventCard
+                                            key={
+                                                eventId ||
+                                                `${event.title}-${event.date}`
+                                            }
+                                            event={event}
+                                            isOwner={isOwner}
+                                        />
+                                    );
+                                }
+                            )}
+                        </div>
+
+                        {showViewAll && (
+                            <div className="mt-10 text-center">
+                                <Link
+                                    href="/events"
+                                    className="inline-flex items-center gap-2 rounded-xl border border-teal-200 bg-teal-50 px-6 py-3 text-sm font-semibold text-[#159b7d] transition hover:bg-[#269b90] hover:text-white dark:border-teal-800 dark:bg-teal-900/30 dark:text-teal-300 dark:hover:bg-[#269b90] dark:hover:text-white"
+                                >
+                                    View All Events
+                                    <ArrowRight className="h-4 w-4" />
+                                </Link>
+                            </div>
+                        )}
+                    </>
                 )}
             </div>
         </section>

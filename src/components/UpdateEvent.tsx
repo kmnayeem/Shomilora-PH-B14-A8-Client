@@ -41,6 +41,7 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
     const router = useRouter();
     const { data: session, isPending: sessionPending } = useSession();
     const user = session?.user;
+    const token = session?.session?.token || "";
 
     const [event, setEvent] = useState<IEvent | null>(initialEvent ?? null);
     const [loadingEvent, setLoadingEvent] = useState(!initialEvent);
@@ -212,14 +213,13 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
                 location: trimmedLocation,
                 thumbnail: trimmedThumbnail,
                 description: trimmedDescription,
-                email: user.email,
             };
 
             const res = await fetch(`${API_URL}/events/${resolvedId}`, {
                 method: "PATCH",
                 headers: {
                     "Content-Type": "application/json",
-                    "x-user-email": user.email,
+                    Authorization: `Bearer ${token}`,
                 },
                 body: JSON.stringify(payload),
             });

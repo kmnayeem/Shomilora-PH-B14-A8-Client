@@ -113,6 +113,7 @@ const EventDetails = ({ eventId }: EventDetailsProps) => {
 
     const resolvedId = event ? getEventId(event) : eventId;
     const user = session?.user;
+    const token = session?.session?.token || "";
     const isOwner =
         !sessionPending &&
         Boolean(userEmail) &&
@@ -148,10 +149,9 @@ const EventDetails = ({ eventId }: EventDetailsProps) => {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
-                    "x-user-email": user.email,
+                    Authorization: `Bearer ${token}`,
                 },
                 body: JSON.stringify({
-                    email: user.email,
                     name: user.name || "",
                 }),
             });
@@ -198,11 +198,8 @@ const EventDetails = ({ eventId }: EventDetailsProps) => {
                 method: "DELETE",
                 headers: {
                     "Content-Type": "application/json",
-                    "x-user-email": user.email,
+                    Authorization: `Bearer ${token}`,
                 },
-                body: JSON.stringify({
-                    email: user.email,
-                }),
             });
 
             const result = await res.json().catch(() => ({}));
@@ -259,11 +256,8 @@ const EventDetails = ({ eventId }: EventDetailsProps) => {
                 method: "DELETE",
                 headers: {
                     "Content-Type": "application/json",
-                    "x-user-email": userEmail,
+                    Authorization: `Bearer ${token}`,
                 },
-                body: JSON.stringify({
-                    email: userEmail,
-                }),
             });
 
             const result = await res.json().catch(() => ({}));

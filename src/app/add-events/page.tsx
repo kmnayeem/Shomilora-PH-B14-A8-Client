@@ -512,6 +512,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 
 import {
   AlertCircle,
@@ -525,26 +526,45 @@ import {
 } from "lucide-react";
 
 import { authClient } from "@/lib/auth-client";
+import donationImg from "@/assets/donation.avif";
+import foodDonationImg from "@/assets/food_donation.jpg";
+import medicalCampImg from "@/assets/medical_camp.jpg";
+import cleanupImg from "@/assets/cleanup.jpg";
+import plantationImg from "@/assets/plantation.jpg";
+import winterReliefImg from "@/assets/winter_relief.jpg";
+import educationImg from "@/assets/education.webp";
 
 const API_URL =
   process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:8000";
 
 const presets = [
   {
-    label: "Winter Clothes",
-    url: "https://images.unsplash.com/photo-1483985988355-763728e1935b",
+    label: "Donation",
+    src: donationImg.src,
   },
   {
-    label: "Blanket Relief",
-    url: "https://images.unsplash.com/photo-1518391846015-55a9cc003b25",
+    label: "Food Donation",
+    src: foodDonationImg.src,
+  },
+  {
+    label: "Medical",
+    src: medicalCampImg.src,
   },
   {
     label: "Cleanup",
-    url: "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b",
+    src: cleanupImg.src,
   },
   {
-    label: "Tree Plantation",
-    url: "https://images.unsplash.com/photo-1448375240586-882707db888b",
+    label: "Plantation",
+    src: plantationImg.src,
+  },
+  {
+    label: "Winter Relief",
+    src: winterReliefImg.src,
+  },
+  {
+    label: "Education",
+    src: educationImg.src,
   },
 ];
 
@@ -563,6 +583,7 @@ const AddEventPage = () => {
 
   const { data: session, isPending } = authClient.useSession();
   const user = session?.user;
+  const token = session?.session?.token || "";
 
   const [eventDate, setEventDate] = useState("");
   const [thumbnail, setThumbnail] = useState("");
@@ -645,7 +666,7 @@ const AddEventPage = () => {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "x-user-email": user.email,
+          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify(payload),
       });
@@ -659,6 +680,7 @@ const AddEventPage = () => {
       }
 
       setSuccess("Event created successfully!");
+      toast.success("Event created successfully!");
 
       form.reset();
 
@@ -673,11 +695,12 @@ const AddEventPage = () => {
     } catch (err) {
       console.error("Event Creation Error:", err);
 
-      setError(
+      const msg =
         err instanceof Error
           ? err.message
-          : "Something went wrong."
-      );
+          : "Something went wrong.";
+      setError(msg);
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
@@ -810,16 +833,27 @@ const AddEventPage = () => {
             </div>
 
             <div className="mt-2 flex flex-wrap gap-2 text-[11px]">
-              {presets.map((preset) => (
-                <button
-                  key={preset.label}
-                  type="button"
-                  onClick={() => setThumbnail(preset.url)}
-                  className="text-[#579d96] hover:text-[#269b90] dark:text-teal-400 dark:hover:text-teal-300"
-                >
-                  {preset.label}
-                </button>
-              ))}
+              {presets.map((preset) => {
+                const presetUrl =
+                  typeof window !== "undefined" && preset.src.startsWith("/")
+                    ? `${window.location.origin}${preset.src}`
+                    : preset.src;
+
+                return (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    onClick={() => setThumbnail(presetUrl)}
+                    className={`transition hover:text-[#269b90] dark:hover:text-teal-300 ${
+                      thumbnail === presetUrl
+                        ? "font-semibold text-[#269b90] dark:text-teal-300"
+                        : "text-[#579d96] dark:text-teal-400"
+                    }`}
+                  >
+                    {preset.label}
+                  </button>
+                );
+              })}
             </div>
 
             {thumbnail && (

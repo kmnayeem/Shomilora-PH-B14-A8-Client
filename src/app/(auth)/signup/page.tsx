@@ -2,15 +2,15 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 
 import {
-    HeartHandshake,
     User,
     Mail,
-    Image,
+    Image as ImageIcon,
     Lock,
     Eye,
     EyeOff,
@@ -19,6 +19,7 @@ import {
     ArrowRight,
 } from "lucide-react";
 
+import logo from "@/assets/Shomilora_Logo.png";
 import { signIn, signUp } from "@/lib/auth-client";
 
 export default function SignUpPage() {
@@ -102,9 +103,20 @@ export default function SignUpPage() {
                 {/* Header */}
                 <div className="flex flex-col items-center text-center mb-7">
 
-                    <div className="w-12 h-12 flex items-center justify-center rounded-2xl bg-[#0da88d] text-white shadow-md mb-3">
-                        <HeartHandshake size={25} strokeWidth={2.2} />
-                    </div>
+                    <Link
+                        href="/"
+                        aria-label="Go to Shomilora homepage"
+                        className="mb-3 inline-flex items-center justify-center rounded-2xl transition hover:opacity-90"
+                    >
+                        <Image
+                            src={logo}
+                            alt="Shomilora Logo"
+                            width={60}
+                            height={60}
+                            priority
+                            className="h-14 w-14 rounded-2xl object-contain"
+                        />
+                    </Link>
 
                     <h1 className="text-[28px] font-extrabold tracking-tight text-[#172033] dark:text-white">
                         Create Account
@@ -169,7 +181,7 @@ export default function SignUpPage() {
 
                         <div className="flex items-center h-[43px] px-3.5 border border-[#dfe3e8] dark:border-gray-700 rounded-xl bg-[#f8fafc] dark:bg-gray-800 shadow-sm focus-within:border-[#0da88d] focus-within:ring-2 focus-within:ring-[#0da88d]/10 transition">
 
-                            <Image size={17} className="text-[#77808b] shrink-0" />
+                            <ImageIcon size={17} className="text-[#77808b] shrink-0" />
 
                             <input
                                 type="url"

@@ -27,6 +27,7 @@ export default function ManageEventsPage() {
     const { data: session, isPending: sessionPending } = useSession();
     const user = session?.user;
     const userEmail = user?.email || "";
+    const token = session?.session?.token || "";
 
     const [events, setEvents] = useState<IEvent[]>([]);
     const [loading, setLoading] = useState(true);
@@ -49,7 +50,7 @@ export default function ManageEventsPage() {
     }, []);
 
     useEffect(() => {
-        if (sessionPending || !userEmail) return;
+        if (sessionPending || !userEmail || !token) return;
 
         let cancelled = false;
 
@@ -57,7 +58,12 @@ export default function ManageEventsPage() {
             try {
                 const res = await fetch(
                     `${API_URL}/my-events/${encodeURIComponent(userEmail)}`,
-                    { cache: "no-store" }
+                    {
+                        cache: "no-store",
+                        headers: {
+                            Authorization: `Bearer ${token}`,
+                        },
+                    }
                 );
 
                 if (!res.ok) {
@@ -104,10 +110,10 @@ export default function ManageEventsPage() {
         return () => {
             cancelled = true;
         };
-    }, [sessionPending, userEmail, reloadKey]);
+    }, [sessionPending, userEmail, token, reloadKey]);
 
     const handleConfirmDelete = async () => {
-        if (!eventToDelete || !userEmail) return;
+        if (!eventToDelete || !userEmail || !token) return;
 
         const targetId = getEventId(eventToDelete);
         if (!targetId) return;
@@ -125,11 +131,8 @@ export default function ManageEventsPage() {
                 method: "DELETE",
                 headers: {
                     "Content-Type": "application/json",
-                    "x-user-email": userEmail,
+                    Authorization: `Bearer ${token}`,
                 },
-                body: JSON.stringify({
-                    email: userEmail,
-                }),
             });
 
             const result = await res.json().catch(() => ({}));

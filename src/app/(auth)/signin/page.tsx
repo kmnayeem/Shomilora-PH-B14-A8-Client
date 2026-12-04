@@ -2,11 +2,11 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import toast from "react-hot-toast";
 import {
-    HeartHandshake,
     Mail,
     Lock,
     Eye,
@@ -14,6 +14,7 @@ import {
     ArrowRight,
 } from "lucide-react";
 
+import logo from "@/assets/Shomilora_Logo.png";
 import { signIn } from "@/lib/auth-client";
 
 export default function SignInPage() {
@@ -80,9 +81,20 @@ export default function SignInPage() {
                 {/* Header */}
                 <div className="flex flex-col items-center text-center mb-9">
 
-                    <div className="w-12 h-12 flex items-center justify-center rounded-2xl bg-[#0da88d] text-white shadow-md mb-3">
-                        <HeartHandshake size={25} strokeWidth={2.2} />
-                    </div>
+                    <Link
+                        href="/"
+                        aria-label="Go to Shomilora homepage"
+                        className="mb-3 inline-flex items-center justify-center rounded-2xl transition hover:opacity-90"
+                    >
+                        <Image
+                            src={logo}
+                            alt="Shomilora Logo"
+                            width={60}
+                            height={60}
+                            priority
+                            className="h-14 w-14 rounded-2xl object-contain"
+                        />
+                    </Link>
 
                     <h1 className="text-[28px] font-extrabold tracking-tight text-[#172033] dark:text-white">
                         Welcome Back
@@ -206,7 +218,7 @@ export default function SignInPage() {
                 <div className="text-center mt-6">
 
                     <p className="text-xs text-[#777b85] dark:text-gray-400">
-                        Don't have an account?{" "}
+                        Don&apos;t have an account?{" "}
 
                         <Link
                             href="/signup"

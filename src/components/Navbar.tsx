@@ -178,7 +178,7 @@ export default function Navbar() {
                                     {/* Create Event */}
                                     <Dropdown.Item
                                         id="create"
-                                        className="py-2"
+                                        className="py-2 text-gray-700 dark:text-slate-200"
                                     >
                                         <CirclePlus
                                             size={17}
@@ -190,7 +190,7 @@ export default function Navbar() {
                                     {/* Manage Events */}
                                     <Dropdown.Item
                                         id="manage"
-                                        className="py-2"
+                                        className="py-2 text-gray-700 dark:text-slate-200"
                                     >
                                         <Settings
                                             size={17}
@@ -202,7 +202,7 @@ export default function Navbar() {
                                     {/* Joined Events */}
                                     <Dropdown.Item
                                         id="joined"
-                                        className="py-2"
+                                        className="py-2 text-gray-700 dark:text-slate-200"
                                     >
                                         <CircleCheck
                                             size={17}
