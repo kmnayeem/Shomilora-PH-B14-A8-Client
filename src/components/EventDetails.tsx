@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
@@ -8,6 +8,7 @@ import {
     AlertCircle,
     ArrowLeft,
     CalendarDays,
+    CheckCircle2,
     ImageOff,
     Loader2,
     Mail,
@@ -15,6 +16,9 @@ import {
     Pencil,
     RefreshCw,
     Trash2,
+    UserPlus,
+    Users,
+    XCircle,
 } from "lucide-react";
 import { useSession } from "@/lib/auth-client";
 import {
@@ -23,6 +27,7 @@ import {
     findEventType,
     formatEventDate,
     getEventId,
+    hasUserJoined,
     isUpcomingEvent,
 } from "@/types/type";
 
@@ -42,14 +47,15 @@ const EventDetails = ({ eventId }: EventDetailsProps) => {
 
     const [confirmDelete, setConfirmDelete] = useState(false);
     const [deleting, setDeleting] = useState(false);
+    const [joining, setJoining] = useState(false);
     const [reloadKey, setReloadKey] = useState(0);
 
-    const handleRetry = useCallback(() => {
+    const handleRetry = () => {
         setLoading(true);
         setError("");
         setImgError(false);
         setReloadKey((prev) => prev + 1);
-    }, []);
+    };
 
     useEffect(() => {
         let cancelled = false;
@@ -106,11 +112,128 @@ const EventDetails = ({ eventId }: EventDetailsProps) => {
     }, [eventId, reloadKey]);
 
     const resolvedId = event ? getEventId(event) : eventId;
+    const user = session?.user;
     const isOwner =
         !sessionPending &&
         Boolean(userEmail) &&
         Boolean(event?.email) &&
         event!.email.toLowerCase() === userEmail;
+    const alreadyJoined = Boolean(event && hasUserJoined(event, userEmail));
+    const joinedCount = Array.isArray(event?.joinedUsers)
+        ? event.joinedUsers.length
+        : 0;
+
+    const handleJoinEvent = async () => {
+        if (sessionPending) return;
+
+        if (!user?.email) {
+            router.push("/signin?error=auth_required");
+            return;
+        }
+
+        if (isOwner) {
+            toast.error("Event creators cannot join their own events.");
+            return;
+        }
+
+        if (alreadyJoined) {
+            toast.error("You have already joined this event.");
+            return;
+        }
+
+        setJoining(true);
+
+        try {
+            const res = await fetch(`${API_URL}/events/${resolvedId}/join`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "x-user-email": user.email,
+                },
+                body: JSON.stringify({
+                    email: user.email,
+                    name: user.name || "",
+                }),
+            });
+
+            const result = await res.json().catch(() => ({}));
+
+            if (!res.ok) {
+                throw new Error(result.message || "Failed to join event.");
+            }
+
+            setEvent((prev) =>
+                prev
+                    ? {
+                          ...prev,
+                          joinedUsers: result.joinedUsers || [
+                              ...(prev.joinedUsers || []),
+                              { email: user.email, name: user.name || "" },
+                          ],
+                      }
+                    : prev
+            );
+
+            toast.success("Successfully joined the event!");
+        } catch (err) {
+            console.error("Join Event Error:", err);
+            toast.error(
+                err instanceof Error ? err.message : "Failed to join event."
+            );
+        } finally {
+            setJoining(false);
+        }
+    };
+
+    const handleCancelJoin = async () => {
+        if (!user?.email || !resolvedId) {
+            router.push("/signin?error=auth_required");
+            return;
+        }
+
+        setJoining(true);
+
+        try {
+            const res = await fetch(`${API_URL}/events/${resolvedId}/join`, {
+                method: "DELETE",
+                headers: {
+                    "Content-Type": "application/json",
+                    "x-user-email": user.email,
+                },
+                body: JSON.stringify({
+                    email: user.email,
+                }),
+            });
+
+            const result = await res.json().catch(() => ({}));
+
+            if (!res.ok) {
+                throw new Error(
+                    result.message || "Failed to cancel participation."
+                );
+            }
+
+            setEvent((prev) =>
+                prev
+                    ? {
+                          ...prev,
+                          joinedUsers: result.joinedUsers || [],
+                      }
+                    : prev
+            );
+
+            toast.success("Participation cancelled!");
+        } catch (err) {
+            console.error("Cancel Join Error:", err);
+            toast.error(
+                err instanceof Error
+                    ? err.message
+                    : "Failed to cancel participation."
+            );
+        } finally {
+            setJoining(false);
+        }
+    };
 
     const handleDelete = async () => {
         if (!isOwner || !resolvedId) {
@@ -123,6 +246,13 @@ const EventDetails = ({ eventId }: EventDetailsProps) => {
         try {
             const res = await fetch(`${API_URL}/events/${resolvedId}`, {
                 method: "DELETE",
+                headers: {
+                    "Content-Type": "application/json",
+                    "x-user-email": userEmail,
+                },
+                body: JSON.stringify({
+                    email: userEmail,
+                }),
             });
 
             const result = await res.json().catch(() => ({}));
@@ -309,7 +439,7 @@ const EventDetails = ({ eventId }: EventDetailsProps) => {
                         </h1>
 
                         {/* Key Metadata */}
-                        <div className="mt-6 grid grid-cols-1 gap-4 rounded-xl border border-slate-200/80 bg-[#f8f9fb] p-4 dark:border-slate-800 dark:bg-slate-800/50 sm:grid-cols-3">
+                        <div className="mt-6 grid grid-cols-1 gap-4 rounded-xl border border-slate-200/80 bg-[#f8f9fb] p-4 dark:border-slate-800 dark:bg-slate-800/50 sm:grid-cols-2 lg:grid-cols-4">
                             <div className="flex items-start gap-3">
                                 <CalendarDays className="mt-0.5 h-5 w-5 shrink-0 text-[#269b90]" />
                                 <div>
@@ -345,6 +475,77 @@ const EventDetails = ({ eventId }: EventDetailsProps) => {
                                     </p>
                                 </div>
                             </div>
+
+                            <div className="flex items-start gap-3">
+                                <Users className="mt-0.5 h-5 w-5 shrink-0 text-[#269b90]" />
+                                <div>
+                                    <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                                        Volunteers Joined
+                                    </p>
+                                    <p className="text-sm font-semibold text-slate-900 dark:text-white">
+                                        {joinedCount}{" "}
+                                        {joinedCount === 1
+                                            ? "Volunteer"
+                                            : "Volunteers"}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Join Event Action */}
+                        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40">
+                            {isOwner ? (
+                                <p className="text-sm font-medium text-slate-600 dark:text-slate-300">
+                                    You are the organizer of this event. Use the
+                                    Edit or Delete buttons above to manage it.
+                                </p>
+                            ) : alreadyJoined ? (
+                                <>
+                                    <div className="flex items-center gap-2 text-sm font-semibold text-emerald-700 dark:text-emerald-300">
+                                        <CheckCircle2 className="h-5 w-5 shrink-0" />
+                                        <span>
+                                            You have joined this event!
+                                        </span>
+                                    </div>
+
+                                    <button
+                                        type="button"
+                                        disabled={joining}
+                                        onClick={handleCancelJoin}
+                                        className="inline-flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-5 py-2.5 text-sm font-semibold text-rose-600 transition hover:bg-rose-100 disabled:opacity-60 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-400 dark:hover:bg-rose-900/50"
+                                    >
+                                        {joining ? (
+                                            <Loader2 className="h-4 w-4 animate-spin" />
+                                        ) : (
+                                            <XCircle className="h-4 w-4" />
+                                        )}
+                                        {joining
+                                            ? "Cancelling..."
+                                            : "Cancel Join"}
+                                    </button>
+                                </>
+                            ) : (
+                                <>
+                                    <p className="text-sm text-slate-600 dark:text-slate-300">
+                                        Want to volunteer and support this
+                                        community drive?
+                                    </p>
+
+                                    <button
+                                        type="button"
+                                        disabled={joining || sessionPending}
+                                        onClick={handleJoinEvent}
+                                        className="inline-flex items-center gap-2 rounded-xl bg-[#269b90] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#20877e] disabled:opacity-60"
+                                    >
+                                        {joining ? (
+                                            <Loader2 className="h-4 w-4 animate-spin" />
+                                        ) : (
+                                            <UserPlus className="h-4 w-4" />
+                                        )}
+                                        {joining ? "Joining..." : "Join Event"}
+                                    </button>
+                                </>
+                            )}
                         </div>
 
                         {/* Description */}

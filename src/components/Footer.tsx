@@ -55,14 +55,14 @@ const Footer = () => {
                                 </Link>
                             </li>
                             <li>
-                                <a href="/my-events" className="hover:text-emerald-600 dark:hover:text-emerald-400 transition">
+                                <Link href="/manage-events" className="hover:text-emerald-600 dark:hover:text-emerald-400 transition">
                                     Manage My Events
-                                </a>
+                                </Link>
                             </li>
                             <li>
-                                <a href="/joined-events" className="hover:text-emerald-600 dark:hover:text-emerald-400 transition">
+                                <Link href="/joined-events" className="hover:text-emerald-600 dark:hover:text-emerald-400 transition">
                                     My Joined Events
-                                </a>
+                                </Link>
                             </li>
                         </ul>
                     </div>

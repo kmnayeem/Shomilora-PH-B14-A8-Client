@@ -84,6 +84,12 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
     }, []);
 
     useEffect(() => {
+        if (!sessionPending && !user) {
+            router.replace("/signin?error=auth_required");
+        }
+    }, [sessionPending, user, router]);
+
+    useEffect(() => {
         if (initialEvent) return;
 
         let cancelled = false;
@@ -212,6 +218,7 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
                 method: "PATCH",
                 headers: {
                     "Content-Type": "application/json",
+                    "x-user-email": user.email,
                 },
                 body: JSON.stringify(payload),
             });
@@ -240,43 +247,13 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
         }
     };
 
-    if (sessionPending || loadingEvent) {
+    if (sessionPending || loadingEvent || !user) {
         return (
             <div className="flex min-h-[70vh] flex-col items-center justify-center gap-3 bg-[#f5f7fa] px-4 dark:bg-slate-950">
                 <Loader2 className="h-9 w-9 animate-spin text-[#269b90]" />
                 <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
                     Loading event editor...
                 </p>
-            </div>
-        );
-    }
-
-    if (!user) {
-        return (
-            <div className="flex min-h-[70vh] items-center justify-center bg-[#f5f7fa] px-4 dark:bg-slate-950">
-                <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                    <AlertCircle className="mx-auto h-10 w-10 text-[#269b90]" />
-                    <h2 className="mt-4 text-xl font-bold text-slate-900 dark:text-white">
-                        Sign In Required
-                    </h2>
-                    <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                        Please sign in to update your event.
-                    </p>
-                    <div className="mt-6 flex items-center justify-center gap-3">
-                        <Link
-                            href={`/events/${eventId}`}
-                            className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
-                        >
-                            Back to Event
-                        </Link>
-                        <Link
-                            href="/signin"
-                            className="rounded-xl bg-[#269b90] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#20877e]"
-                        >
-                            Go to Sign In
-                        </Link>
-                    </div>
-                </div>
             </div>
         );
     }

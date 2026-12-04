@@ -510,9 +510,8 @@
 
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 
 import {
   AlertCircle,
@@ -572,6 +571,12 @@ const AddEventPage = () => {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState("");
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!isPending && !user) {
+      router.replace("/signin?error=auth_required");
+    }
+  }, [isPending, user, router]);
 
   const getToday = () => {
     const today = new Date();
@@ -640,6 +645,7 @@ const AddEventPage = () => {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          "x-user-email": user.email,
         },
         body: JSON.stringify(payload),
       });
@@ -677,35 +683,7 @@ const AddEventPage = () => {
     }
   };
 
-  // Login Check
-  if (!isPending && !user) {
-    return (
-      <div className="flex min-h-[70vh] items-center justify-center bg-[#f5f7fa] px-4 transition-colors duration-300 dark:bg-slate-950">
-        <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900">
-
-          <AlertCircle className="mx-auto h-10 w-10 text-[#269b90]" />
-
-          <h2 className="mt-4 text-xl font-bold text-slate-900 dark:text-white">
-            Login Required
-          </h2>
-
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-            Event create korte hole age login korte hobe.
-          </p>
-
-          <Link
-            href="/signin"
-            className="mt-6 inline-flex rounded-xl bg-[#269b90] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#20877e]"
-          >
-            Go to Login
-          </Link>
-
-        </div>
-      </div>
-    );
-  }
-
-  if (isPending) {
+  if (isPending || !user) {
     return (
       <div className="flex min-h-[70vh] items-center justify-center bg-[#f5f7fa] dark:bg-slate-950">
         <Loader2 className="h-8 w-8 animate-spin text-[#269b90]" />

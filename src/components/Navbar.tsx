@@ -76,7 +76,9 @@ export default function Navbar() {
                 <Link
                     href="/events"
                     className={`flex items-center gap-2 rounded-lg px-2 py-2 text-xs font-semibold transition sm:px-4 sm:text-sm ${
-                        pathname === "/events" || pathname?.startsWith("/events/")
+                        pathname === "/events" ||
+                        pathname?.startsWith("/events/") ||
+                        pathname?.startsWith("/category/")
                             ? "text-[#159b7d]"
                             : "text-gray-500 hover:bg-gray-100 hover:text-[#159b7d] dark:text-gray-300 dark:hover:bg-gray-800"
                     }`}
