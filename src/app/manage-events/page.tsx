@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import EventCard from "@/components/EventCard";
 import { useSession } from "@/lib/auth-client";
+import { getTokenFromClient } from "@/lib/getTokenFromClient";
 import {
     API_URL,
     IEvent,
@@ -27,7 +28,6 @@ export default function ManageEventsPage() {
     const { data: session, isPending: sessionPending } = useSession();
     const user = session?.user;
     const userEmail = user?.email || "";
-    const token = session?.session?.token || "";
 
     const [events, setEvents] = useState<IEvent[]>([]);
     const [loading, setLoading] = useState(true);
@@ -50,12 +50,20 @@ export default function ManageEventsPage() {
     }, []);
 
     useEffect(() => {
-        if (sessionPending || !userEmail || !token) return;
+        if (sessionPending || !userEmail) return;
 
         let cancelled = false;
 
         async function loadMyEvents() {
             try {
+                const token = await getTokenFromClient();
+
+                if (!token) {
+                    throw new Error(
+                        "Authentication required. Please sign in again."
+                    );
+                }
+
                 const res = await fetch(
                     `${API_URL}/my-events/${encodeURIComponent(userEmail)}`,
                     {
@@ -110,10 +118,10 @@ export default function ManageEventsPage() {
         return () => {
             cancelled = true;
         };
-    }, [sessionPending, userEmail, token, reloadKey]);
+    }, [sessionPending, userEmail, reloadKey]);
 
     const handleConfirmDelete = async () => {
-        if (!eventToDelete || !userEmail || !token) return;
+        if (!eventToDelete || !userEmail) return;
 
         const targetId = getEventId(eventToDelete);
         if (!targetId) return;
@@ -127,6 +135,14 @@ export default function ManageEventsPage() {
         setDeletingId(targetId);
 
         try {
+            const token = await getTokenFromClient();
+
+            if (!token) {
+                throw new Error(
+                    "Authentication required. Please sign in again."
+                );
+            }
+
             const res = await fetch(`${API_URL}/events/${targetId}`, {
                 method: "DELETE",
                 headers: {

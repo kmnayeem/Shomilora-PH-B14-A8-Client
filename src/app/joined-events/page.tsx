@@ -15,6 +15,7 @@ import {
 import EventCard from "@/components/EventCard";
 import EventFilterBar from "@/components/EventFilterBar";
 import { useSession } from "@/lib/auth-client";
+import { getTokenFromClient } from "@/lib/getTokenFromClient";
 import {
     API_URL,
     IEvent,
@@ -28,7 +29,6 @@ export default function JoinedEventsPage() {
     const { data: session, isPending: sessionPending } = useSession();
     const user = session?.user;
     const userEmail = user?.email || "";
-    const token = session?.session?.token || "";
 
     const [events, setEvents] = useState<IEvent[]>([]);
     const [loading, setLoading] = useState(true);
@@ -52,12 +52,20 @@ export default function JoinedEventsPage() {
     }, []);
 
     useEffect(() => {
-        if (sessionPending || !userEmail || !token) return;
+        if (sessionPending || !userEmail) return;
 
         let cancelled = false;
 
         async function loadJoinedEvents() {
             try {
+                const token = await getTokenFromClient();
+
+                if (!token) {
+                    throw new Error(
+                        "Authentication required. Please sign in again."
+                    );
+                }
+
                 const res = await fetch(
                     `${API_URL}/joined-events/${encodeURIComponent(userEmail)}`,
                     {
@@ -108,14 +116,22 @@ export default function JoinedEventsPage() {
         return () => {
             cancelled = true;
         };
-    }, [sessionPending, userEmail, token, reloadKey]);
+    }, [sessionPending, userEmail, reloadKey]);
 
     const handleCancelJoin = async (eventId: string) => {
-        if (!userEmail || !eventId || !token) return;
+        if (!userEmail || !eventId) return;
 
         setCancellingId(eventId);
 
         try {
+            const token = await getTokenFromClient();
+
+            if (!token) {
+                throw new Error(
+                    "Authentication required. Please sign in again."
+                );
+            }
+
             const res = await fetch(`${API_URL}/events/${eventId}/join`, {
                 method: "DELETE",
                 headers: {

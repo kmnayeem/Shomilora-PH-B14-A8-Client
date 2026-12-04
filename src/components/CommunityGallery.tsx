@@ -11,6 +11,7 @@ import {
     getTodayDateString,
     normalizeEventDate,
 } from "@/types/type";
+import { getTokenFromClient } from "@/lib/getTokenFromClient";
 
 const CommunityGallery = () => {
     const [pastEvents, setPastEvents] = useState<IEvent[]>([]);
@@ -31,12 +32,25 @@ const CommunityGallery = () => {
 
         async function loadPastEvents() {
             try {
+                // Get JWT token from Better Auth
+                const token = await getTokenFromClient();
+
+                if (!token) {
+                    throw new Error("Please login first.");
+                }
+
+                // Send JWT token to Express backend
                 const res = await fetch(`${API_URL}/events`, {
+                    method: "GET",
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    },
                     cache: "no-store",
                 });
 
                 if (!res.ok) {
                     const errData = await res.json().catch(() => ({}));
+
                     throw new Error(
                         errData.message || "Failed to load past events."
                     );

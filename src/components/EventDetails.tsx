@@ -21,6 +21,7 @@ import {
     XCircle,
 } from "lucide-react";
 import { useSession } from "@/lib/auth-client";
+import { getTokenFromClient } from "@/lib/getTokenFromClient";
 import {
     API_URL,
     IEvent,
@@ -58,6 +59,8 @@ const EventDetails = ({ eventId }: EventDetailsProps) => {
     };
 
     useEffect(() => {
+        if (sessionPending) return;
+
         let cancelled = false;
 
         async function loadEvent() {
@@ -71,8 +74,15 @@ const EventDetails = ({ eventId }: EventDetailsProps) => {
             }
 
             try {
+                const token = userEmail ? await getTokenFromClient() : undefined;
+
                 const res = await fetch(`${API_URL}/events/${eventId}`, {
                     cache: "no-store",
+                    headers: token
+                        ? {
+                              authorization: `Bearer ${token}`,
+                          }
+                        : undefined,
                 });
 
                 const data = await res.json().catch(() => ({}));
@@ -109,11 +119,10 @@ const EventDetails = ({ eventId }: EventDetailsProps) => {
         return () => {
             cancelled = true;
         };
-    }, [eventId, reloadKey]);
+    }, [eventId, reloadKey, sessionPending, userEmail]);
 
     const resolvedId = event ? getEventId(event) : eventId;
     const user = session?.user;
-    const token = session?.session?.token || "";
     const isOwner =
         !sessionPending &&
         Boolean(userEmail) &&
@@ -145,6 +154,12 @@ const EventDetails = ({ eventId }: EventDetailsProps) => {
         setJoining(true);
 
         try {
+            const token = await getTokenFromClient();
+
+            if (!token) {
+                throw new Error("Authentication required. Please sign in again.");
+            }
+
             const res = await fetch(`${API_URL}/events/${resolvedId}/join`, {
                 method: "POST",
                 headers: {
@@ -194,6 +209,12 @@ const EventDetails = ({ eventId }: EventDetailsProps) => {
         setJoining(true);
 
         try {
+            const token = await getTokenFromClient();
+
+            if (!token) {
+                throw new Error("Authentication required. Please sign in again.");
+            }
+
             const res = await fetch(`${API_URL}/events/${resolvedId}/join`, {
                 method: "DELETE",
                 headers: {
@@ -252,6 +273,12 @@ const EventDetails = ({ eventId }: EventDetailsProps) => {
         setDeleting(true);
 
         try {
+            const token = await getTokenFromClient();
+
+            if (!token) {
+                throw new Error("Authentication required. Please sign in again.");
+            }
+
             const res = await fetch(`${API_URL}/events/${resolvedId}`, {
                 method: "DELETE",
                 headers: {

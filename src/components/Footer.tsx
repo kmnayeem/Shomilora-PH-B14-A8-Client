@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
@@ -110,7 +111,7 @@ const Footer = () => {
                 {/* Bottom Bar */}
                 <div className="border-t border-border mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
                     <p className="text-xs text-foreground text-center">
-                        © {new Date().getFullYear()} Shomilora. All rights reserved.
+                        © 2026 Shomilora. All rights reserved.
                     </p>
 
                     <div className="flex items-center gap-6 text-xs text-foreground">

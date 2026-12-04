@@ -16,6 +16,7 @@ import {
     Sparkles,
 } from "lucide-react";
 import { useSession } from "@/lib/auth-client";
+import { getTokenFromClient } from "@/lib/getTokenFromClient";
 import {
     API_URL,
     IEvent,
@@ -41,7 +42,6 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
     const router = useRouter();
     const { data: session, isPending: sessionPending } = useSession();
     const user = session?.user;
-    const token = session?.session?.token || "";
 
     const [event, setEvent] = useState<IEvent | null>(initialEvent ?? null);
     const [loadingEvent, setLoadingEvent] = useState(!initialEvent);
@@ -91,7 +91,7 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
     }, [sessionPending, user, router]);
 
     useEffect(() => {
-        if (initialEvent) return;
+        if (initialEvent || sessionPending) return;
 
         let cancelled = false;
 
@@ -106,8 +106,15 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
             }
 
             try {
+                const token = await getTokenFromClient();
+
                 const res = await fetch(`${API_URL}/events/${eventId}`, {
                     cache: "no-store",
+                    headers: token
+                        ? {
+                              authorization: `Bearer ${token}`,
+                          }
+                        : undefined,
                 });
 
                 const data = await res.json().catch(() => ({}));
@@ -141,7 +148,7 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
         return () => {
             cancelled = true;
         };
-    }, [eventId, initialEvent, populateFields, reloadKey]);
+    }, [eventId, initialEvent, populateFields, reloadKey, sessionPending]);
 
     const resolvedId = event ? getEventId(event) : eventId;
     const isOwner =
@@ -206,6 +213,12 @@ const UpdateEvent = ({ eventId, initialEvent }: UpdateEventProps) => {
         setSubmitting(true);
 
         try {
+            const token = await getTokenFromClient();
+
+            if (!token) {
+                throw new Error("Authentication required. Please sign in again.");
+            }
+
             const payload = {
                 title: trimmedTitle,
                 type: type.trim(),

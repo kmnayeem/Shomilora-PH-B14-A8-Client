@@ -453,6 +453,7 @@ import {
 } from "lucide-react";
 
 import { authClient } from "@/lib/auth-client";
+import { getTokenFromClient } from "@/lib/getTokenFromClient";
 
 import donationImg from "@/assets/donation.avif";
 import foodDonationImg from "@/assets/food_donation.jpg";
@@ -512,7 +513,6 @@ const AddEventPage = () => {
 
   const { data: session, isPending } = authClient.useSession();
   const user = session?.user;
-  const token = session?.session?.token || "";
 
   const [eventDate, setEventDate] = useState("");
   const [thumbnail, setThumbnail] = useState("");
@@ -603,6 +603,12 @@ const AddEventPage = () => {
         description: description.trim(),
         email: user.email,
       };
+
+      const token = await getTokenFromClient();
+
+      if (!token) {
+        throw new Error("Authentication required. Please sign in again.");
+      }
 
       // Send data to Backend
       const res = await fetch(`${API_URL}/events`, {
