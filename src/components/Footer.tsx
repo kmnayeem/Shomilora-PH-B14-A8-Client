@@ -1,11 +1,12 @@
 
 import Image from 'next/image';
+import Link from 'next/link';
 import React from 'react';
 import logo from '@/assets/Shomilora_Logo.png';
 
 const Footer = () => {
     return (
-        <footer className="bg-[#f8fbfa] text-gray-600 transition-colors duration-300 dark:bg-gray-900 dark:text-gray-300">
+        <footer className="border-t border-gray-200/80 bg-[#f8fbfa] text-gray-600 transition-colors duration-300 dark:border-slate-800 dark:bg-slate-950 dark:text-gray-300">
             <div className="max-w-7xl mx-auto px-6 lg:px-10 py-12">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
 
@@ -44,14 +45,14 @@ const Footer = () => {
 
                         <ul className="space-y-4 text-sm">
                             <li>
-                                <a href="/events" className="hover:text-emerald-600 dark:hover:text-emerald-400 transition">
+                                <Link href="/events" className="hover:text-emerald-600 dark:hover:text-emerald-400 transition">
                                     Upcoming Events
-                                </a>
+                                </Link>
                             </li>
                             <li>
-                                <a href="/create-event" className="hover:text-emerald-600 dark:hover:text-emerald-400 transition">
+                                <Link href="/add-events" className="hover:text-emerald-600 dark:hover:text-emerald-400 transition">
                                     Create an Event
-                                </a>
+                                </Link>
                             </li>
                             <li>
                                 <a href="/my-events" className="hover:text-emerald-600 dark:hover:text-emerald-400 transition">

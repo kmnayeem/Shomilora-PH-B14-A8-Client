@@ -127,7 +127,7 @@ const Hero = () => {
 
                         {/* Create Event */}
                         <Link
-                            href="/events/create"
+                            href="/add-events"
                             className={`${buttonBase} border border-slate-200 bg-white text-slate-800 shadow-sm hover:border-teal-300 hover:bg-teal-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:hover:border-teal-700 dark:hover:bg-slate-700`}
                         >
                             <HeartIcon />

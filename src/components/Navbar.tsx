@@ -74,9 +74,9 @@ export default function Navbar() {
 
                 {/* Upcoming Events */}
                 <Link
-                    href="/upcoming-events"
+                    href="/events"
                     className={`flex items-center gap-2 rounded-lg px-2 py-2 text-xs font-semibold transition sm:px-4 sm:text-sm ${
-                        pathname === "/upcoming-events"
+                        pathname === "/events" || pathname?.startsWith("/events/")
                             ? "text-[#159b7d]"
                             : "text-gray-500 hover:bg-gray-100 hover:text-[#159b7d] dark:text-gray-300 dark:hover:bg-gray-800"
                     }`}
@@ -135,7 +135,7 @@ export default function Navbar() {
                                 </button>
                             </Dropdown.Trigger>
 
-                            <Dropdown.Popover className="w-64">
+                            <Dropdown.Popover className="w-64 border border-gray-100 bg-white dark:border-slate-700 dark:bg-slate-900">
 
                                 {/* User Information */}
                                 <div className="border-b border-gray-100 px-4 py-3 dark:border-gray-700">
@@ -155,7 +155,7 @@ export default function Navbar() {
                                     onAction={(key) => {
 
                                         if (key === "create") {
-                                            router.push("/create-event");
+                                            router.push("/add-events");
                                         }
 
                                         if (key === "manage") {

@@ -51,7 +51,7 @@
 //   "Education",
 // ];
 
-// const EventCard = () => {
+// const AddEventPage = () => {
 //   const router = useRouter();
 
 //   const { data: session, isPending } = authClient.useSession();
@@ -501,7 +501,7 @@
 //   );
 // };
 
-// export default EventCard;
+// export default AddEventPage;
 
 
 
@@ -559,7 +559,7 @@ const eventTypes = [
   "Education",
 ];
 
-const EventCard = () => {
+const AddEventPage = () => {
   const router = useRouter();
 
   const { data: session, isPending } = authClient.useSession();
@@ -680,22 +680,22 @@ const EventCard = () => {
   // Login Check
   if (!isPending && !user) {
     return (
-      <div className="mx-auto flex min-h-[70vh] max-w-md items-center justify-center px-4">
-        <div className="w-full rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+      <div className="flex min-h-[70vh] items-center justify-center bg-[#f5f7fa] px-4 transition-colors duration-300 dark:bg-slate-950">
+        <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900">
 
-          <AlertCircle className="mx-auto h-10 w-10 text-indigo-600" />
+          <AlertCircle className="mx-auto h-10 w-10 text-[#269b90]" />
 
-          <h2 className="mt-4 text-xl font-bold text-slate-900">
+          <h2 className="mt-4 text-xl font-bold text-slate-900 dark:text-white">
             Login Required
           </h2>
 
-          <p className="mt-2 text-sm text-slate-600">
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
             Event create korte hole age login korte hobe.
           </p>
 
           <Link
-            href="/login"
-            className="mt-6 inline-flex rounded-lg bg-[#269b90] px-5 py-2.5 text-sm font-semibold text-white"
+            href="/signin"
+            className="mt-6 inline-flex rounded-xl bg-[#269b90] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#20877e]"
           >
             Go to Login
           </Link>
@@ -707,29 +707,29 @@ const EventCard = () => {
 
   if (isPending) {
     return (
-      <div className="flex min-h-[70vh] items-center justify-center">
+      <div className="flex min-h-[70vh] items-center justify-center bg-[#f5f7fa] dark:bg-slate-950">
         <Loader2 className="h-8 w-8 animate-spin text-[#269b90]" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#f5f7fa] px-4 py-10 flex justify-center items-start">
+    <div className="min-h-screen bg-[#f5f7fa] px-4 py-10 flex justify-center items-start transition-colors duration-300 dark:bg-slate-950">
 
-      <div className="w-full max-w-[620px] rounded-2xl bg-white p-6 sm:p-8 shadow-lg">
+      <div className="w-full max-w-[620px] rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-lg dark:border-slate-800 dark:bg-slate-900">
 
         <div className="mb-6">
 
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eaf7f4] px-3 py-1 text-[11px] font-semibold text-[#248f83]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eaf7f4] px-3 py-1 text-[11px] font-semibold text-[#248f83] dark:bg-teal-900/30 dark:text-teal-300">
             <Sparkles className="h-3.5 w-3.5" />
             Social Service Drive
           </span>
 
-          <h1 className="mt-2 text-2xl font-bold text-[#171923]">
+          <h1 className="mt-2 text-2xl font-bold text-[#171923] dark:text-white">
             Create a Community Event
           </h1>
 
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-gray-500 dark:text-slate-400">
             Organize a local relief effort, environmental cleanup,
             or community support drive.
           </p>
@@ -739,8 +739,8 @@ const EventCard = () => {
         <form onSubmit={handleSubmit} className="space-y-5">
 
           <div>
-            <label className="mb-2 block text-xs font-semibold">
-              Event Title *
+            <label className="mb-2 block text-xs font-semibold text-gray-800 dark:text-slate-200">
+              Event Title <span className="text-red-500">*</span>
             </label>
 
             <input
@@ -748,21 +748,21 @@ const EventCard = () => {
               name="title"
               placeholder="Enter event title"
               required
-              className="w-full rounded-xl border border-gray-200 bg-[#f8f9fb] px-3 py-3 text-sm"
+              className="w-full rounded-xl border border-gray-200 bg-[#f8f9fb] px-3 py-3 text-sm text-gray-900 outline-none focus:border-[#269b90] dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-400"
             />
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
 
             <div>
-              <label className="mb-2 block text-xs font-semibold">
-                Event Type *
+              <label className="mb-2 block text-xs font-semibold text-gray-800 dark:text-slate-200">
+                Event Type <span className="text-red-500">*</span>
               </label>
 
               <select
                 value={eventType}
                 onChange={(e) => setEventType(e.target.value)}
-                className="w-full rounded-xl border border-gray-200 bg-[#f8f9fb] px-3 py-3 text-sm"
+                className="w-full rounded-xl border border-gray-200 bg-[#f8f9fb] px-3 py-3 text-sm text-gray-900 outline-none focus:border-[#269b90] dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               >
                 {eventTypes.map((type) => (
                   <option key={type} value={type}>
@@ -773,8 +773,8 @@ const EventCard = () => {
             </div>
 
             <div>
-              <label className="mb-2 block text-xs font-semibold">
-                Event Date *
+              <label className="mb-2 block text-xs font-semibold text-gray-800 dark:text-slate-200">
+                Event Date <span className="text-red-500">*</span>
               </label>
 
               <input
@@ -784,10 +784,10 @@ const EventCard = () => {
                 required
                 value={eventDate}
                 onChange={(e) => setEventDate(e.target.value)}
-                className="w-full rounded-xl border border-gray-200 bg-[#f8f9fb] px-3 py-3 text-sm"
+                className="w-full rounded-xl border border-gray-200 bg-[#f8f9fb] px-3 py-3 text-sm text-gray-900 outline-none focus:border-[#269b90] dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
 
-              <p className="mt-1 text-[11px] text-gray-400">
+              <p className="mt-1 text-[11px] text-gray-400 dark:text-slate-500">
                 Dates must be today or later.
               </p>
             </div>
@@ -795,30 +795,30 @@ const EventCard = () => {
           </div>
 
           <div>
-            <label className="mb-2 block text-xs font-semibold">
-              Location / Venue *
+            <label className="mb-2 block text-xs font-semibold text-gray-800 dark:text-slate-200">
+              Location / Venue <span className="text-red-500">*</span>
             </label>
 
             <div className="relative">
-              <MapPin className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
+              <MapPin className="absolute left-3 top-3.5 h-4 w-4 text-gray-400" />
 
               <input
                 type="text"
                 name="location"
                 placeholder="Enter event location"
                 required
-                className="w-full rounded-xl border border-gray-200 bg-[#f8f9fb] py-3 pl-10 pr-3 text-sm"
+                className="w-full rounded-xl border border-gray-200 bg-[#f8f9fb] py-3 pl-10 pr-3 text-sm text-gray-900 outline-none focus:border-[#269b90] dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-400"
               />
             </div>
           </div>
 
           <div>
-            <label className="mb-2 block text-xs font-semibold">
-              Thumbnail Image URL *
+            <label className="mb-2 block text-xs font-semibold text-gray-800 dark:text-slate-200">
+              Thumbnail Image URL <span className="text-red-500">*</span>
             </label>
 
             <div className="relative">
-              <ImageIcon className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
+              <ImageIcon className="absolute left-3 top-3.5 h-4 w-4 text-gray-400" />
 
               <input
                 type="url"
@@ -827,7 +827,7 @@ const EventCard = () => {
                 onChange={(e) => setThumbnail(e.target.value)}
                 placeholder="https://images.unsplash.com/..."
                 required
-                className="w-full rounded-xl border border-gray-200 bg-[#f8f9fb] py-3 pl-10 pr-3 text-sm"
+                className="w-full rounded-xl border border-gray-200 bg-[#f8f9fb] py-3 pl-10 pr-3 text-sm text-gray-900 outline-none focus:border-[#269b90] dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-400"
               />
             </div>
 
@@ -837,7 +837,7 @@ const EventCard = () => {
                   key={preset.label}
                   type="button"
                   onClick={() => setThumbnail(preset.url)}
-                  className="text-[#579d96] hover:text-[#269b90]"
+                  className="text-[#579d96] hover:text-[#269b90] dark:text-teal-400 dark:hover:text-teal-300"
                 >
                   {preset.label}
                 </button>
@@ -848,14 +848,14 @@ const EventCard = () => {
               <img
                 src={thumbnail}
                 alt="Event thumbnail preview"
-                className="mt-3 h-36 w-full rounded-xl border object-cover"
+                className="mt-3 h-36 w-full rounded-xl border border-gray-200 object-cover dark:border-slate-700"
               />
             )}
           </div>
 
           <div>
-            <label className="mb-2 block text-xs font-semibold">
-              Event Description *
+            <label className="mb-2 block text-xs font-semibold text-gray-800 dark:text-slate-200">
+              Event Description <span className="text-red-500">*</span>
             </label>
 
             <textarea
@@ -863,17 +863,17 @@ const EventCard = () => {
               rows={5}
               placeholder="Write about your community event..."
               required
-              className="w-full rounded-xl border border-gray-200 bg-[#f8f9fb] px-3 py-3 text-sm"
+              className="w-full rounded-xl border border-gray-200 bg-[#f8f9fb] px-3 py-3 text-sm text-gray-900 outline-none focus:border-[#269b90] dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-400"
             />
           </div>
 
-          <div className="rounded-xl border border-gray-200 bg-[#f8f9fb] px-3 py-3">
+          <div className="rounded-xl border border-gray-200 bg-[#f8f9fb] px-3 py-3 dark:border-slate-700 dark:bg-slate-800">
 
             <div className="flex items-center justify-between gap-2">
 
               <label
                 htmlFor="organizerEmail"
-                className="flex items-center gap-2 text-xs text-gray-500"
+                className="flex items-center gap-2 text-xs text-gray-500 dark:text-slate-400"
               >
                 <Mail className="h-4 w-4" />
                 Organizer Email:
@@ -884,7 +884,7 @@ const EventCard = () => {
                 type="email"
                 value={user?.email || ""}
                 readOnly
-                className="min-w-0 flex-1 bg-transparent text-right text-xs"
+                className="min-w-0 flex-1 bg-transparent text-right text-xs font-medium text-gray-700 outline-none dark:text-slate-200"
               />
 
             </div>
@@ -892,15 +892,15 @@ const EventCard = () => {
           </div>
 
           {error && (
-            <div className="flex items-start gap-2 rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-700">
-              <AlertCircle className="h-4 w-4 shrink-0" />
+            <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
           )}
 
           {success && (
-            <div className="flex items-start gap-2 rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
-              <CheckCircle2 className="h-4 w-4 shrink-0" />
+            <div className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700 dark:border-emerald-900/50 dark:bg-emerald-950/40 dark:text-emerald-300">
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{success}</span>
             </div>
           )}
@@ -908,7 +908,7 @@ const EventCard = () => {
           <button
             type="submit"
             disabled={loading || isPending}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#269b90] py-3 text-sm font-semibold text-white disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#269b90] py-3 text-sm font-semibold text-white transition hover:bg-[#20877e] disabled:opacity-60"
           >
             {loading ? (
               <>
@@ -929,4 +929,4 @@ const EventCard = () => {
   );
 };
 
-export default EventCard;
+export default AddEventPage;
