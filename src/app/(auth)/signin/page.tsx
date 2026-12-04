@@ -22,7 +22,6 @@ export default function SignInPage() {
 
     const [showPassword, setShowPassword] = useState(false);
 
-    // Show authentication required message
     useEffect(() => {
         if (searchParams.get("error") === "auth_required") {
             toast.error("Please sign in to continue.", {
@@ -34,9 +33,8 @@ export default function SignInPage() {
         }
     }, [searchParams, router]);
 
-    // Email and password sign in
     const handleSubmit = async (
-        e: React.FormEvent<HTMLFormElement>
+        e: React.SyntheticEvent<HTMLFormElement>
     ) => {
         e.preventDefault();
 
@@ -62,7 +60,6 @@ export default function SignInPage() {
         router.refresh();
     };
 
-    // Google sign in
     const handleGoogleSignIn = async () => {
         const { error } = await signIn.social({
             provider: "google",
@@ -75,24 +72,23 @@ export default function SignInPage() {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-[#f5f7f9] px-4 py-8">
+        <div className="min-h-screen flex items-center justify-center bg-[#f5f7f9] dark:bg-gray-950 px-4 py-8 transition-colors duration-300">
 
             {/* Main Card */}
-            <div className="w-full max-w-[448px] bg-white rounded-[24px] border border-[#e8eaed] shadow-[0_12px_30px_rgba(0,0,0,0.06)] px-7 py-8 sm:px-8 sm:py-8">
+            <div className="w-full max-w-[448px] bg-white dark:bg-gray-900 rounded-[24px] border border-[#e8eaed] dark:border-gray-700 shadow-[0_12px_30px_rgba(0,0,0,0.06)] px-7 py-8 sm:px-8 sm:py-8 transition-colors duration-300">
 
                 {/* Header */}
                 <div className="flex flex-col items-center text-center mb-9">
 
-                    {/* Logo */}
                     <div className="w-12 h-12 flex items-center justify-center rounded-2xl bg-[#0da88d] text-white shadow-md mb-3">
                         <HeartHandshake size={25} strokeWidth={2.2} />
                     </div>
 
-                    <h1 className="text-[28px] font-extrabold tracking-tight text-[#172033]">
+                    <h1 className="text-[28px] font-extrabold tracking-tight text-[#172033] dark:text-white">
                         Welcome Back
                     </h1>
 
-                    <p className="text-sm text-[#858891] mt-2">
+                    <p className="text-sm text-[#858891] dark:text-gray-400 mt-2">
                         Sign in to organize and join community drives
                     </p>
 
@@ -103,11 +99,12 @@ export default function SignInPage() {
 
                     {/* Email */}
                     <div>
-                        <label className="block text-xs font-semibold text-[#252525] mb-1.5">
+                        <label className="block text-xs font-semibold text-[#252525] dark:text-gray-200 mb-1.5">
                             Email
                         </label>
 
-                        <div className="flex items-center h-[43px] px-3.5 border border-[#dfe3e8] rounded-xl bg-[#f8fafc] shadow-sm focus-within:border-[#0da88d] focus-within:ring-2 focus-within:ring-[#0da88d]/10 transition">
+                        <div className="flex items-center h-[43px] px-3.5 border border-[#dfe3e8] dark:border-gray-700 rounded-xl bg-[#f8fafc] dark:bg-gray-800 shadow-sm focus-within:border-[#0da88d] focus-within:ring-2 focus-within:ring-[#0da88d]/10 transition">
+
                             <Mail size={17} className="text-[#77808b] shrink-0" />
 
                             <input
@@ -115,8 +112,9 @@ export default function SignInPage() {
                                 name="email"
                                 placeholder="name@example.com"
                                 required
-                                className="w-full h-full pl-3 bg-transparent outline-none text-sm text-[#252525] placeholder:text-[#999] "
+                                className="w-full h-full pl-3 bg-transparent outline-none text-sm text-[#252525] dark:text-white placeholder:text-[#999] dark:placeholder:text-gray-500"
                             />
+
                         </div>
                     </div>
 
@@ -124,19 +122,14 @@ export default function SignInPage() {
                     <div>
 
                         <div className="flex items-center justify-between mb-1.5">
-                            <label className="text-xs font-semibold text-[#252525]">
+
+                            <label className="text-xs font-semibold text-[#252525] dark:text-gray-200">
                                 Password
                             </label>
 
-                            <Link
-                                href="/forgot-password"
-                                className="text-[11px] font-semibold text-[#399786] hover:text-[#087f70] transition"
-                            >
-                                Forgot password?
-                            </Link>
                         </div>
 
-                        <div className="flex items-center h-[43px] px-3.5 border border-[#dfe3e8] rounded-xl bg-[#f8fafc] shadow-sm focus-within:border-[#0da88d] focus-within:ring-2 focus-within:ring-[#0da88d]/10 transition">
+                        <div className="flex items-center h-[43px] px-3.5 border border-[#dfe3e8] dark:border-gray-700 rounded-xl bg-[#f8fafc] dark:bg-gray-800 shadow-sm focus-within:border-[#0da88d] focus-within:ring-2 focus-within:ring-[#0da88d]/10 transition">
 
                             <Lock size={17} className="text-[#77808b] shrink-0" />
 
@@ -145,13 +138,13 @@ export default function SignInPage() {
                                 name="password"
                                 placeholder="Enter your password"
                                 required
-                                className="w-full h-full pl-3 bg-transparent outline-none text-sm text-[#252525] placeholder:text-[#999]"
+                                className="w-full h-full pl-3 bg-transparent outline-none text-sm text-[#252525] dark:text-white placeholder:text-[#999] dark:placeholder:text-gray-500"
                             />
 
                             <button
                                 type="button"
                                 onClick={() => setShowPassword(!showPassword)}
-                                className="text-[#77808b] hover:text-[#333] transition"
+                                className="text-[#77808b] hover:text-[#333] dark:hover:text-white transition"
                                 aria-label={showPassword ? "Hide password" : "Show password"}
                             >
                                 {showPassword ? (
@@ -178,13 +171,13 @@ export default function SignInPage() {
                 {/* Divider */}
                 <div className="flex items-center gap-3 my-7">
 
-                    <div className="flex-1 h-px bg-[#e5e7eb]" />
+                    <div className="flex-1 h-px bg-[#e5e7eb] dark:bg-gray-700" />
 
-                    <span className="text-xs font-medium text-[#858891] whitespace-nowrap">
+                    <span className="text-xs font-medium text-[#858891] dark:text-gray-400 whitespace-nowrap">
                         OR CONTINUE WITH
                     </span>
 
-                    <div className="flex-1 h-px bg-[#e5e7eb]" />
+                    <div className="flex-1 h-px bg-[#e5e7eb] dark:bg-gray-700" />
 
                 </div>
 
@@ -192,30 +185,17 @@ export default function SignInPage() {
                 <button
                     type="button"
                     onClick={handleGoogleSignIn}
-                    className="w-full h-[44px] flex items-center justify-center gap-3 rounded-xl border border-[#dfe3e8] bg-[#f1f5f9] hover:bg-[#e9eef4] text-[#252525] text-sm font-semibold shadow-sm transition duration-200"
+                    className="w-full h-[44px] flex items-center justify-center gap-3 rounded-xl border border-[#dfe3e8] dark:border-gray-700 bg-[#f1f5f9] dark:bg-gray-800 hover:bg-[#e9eef4] dark:hover:bg-gray-700 text-[#252525] dark:text-white text-sm font-semibold shadow-sm transition duration-200"
                 >
 
-                    {/* Google Icon */}
                     <svg
                         viewBox="0 0 24 24"
                         className="w-[17px] h-[17px]"
                     >
-                        <path
-                            fill="#4285F4"
-                            d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-                        />
-                        <path
-                            fill="#34A853"
-                            d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                        />
-                        <path
-                            fill="#FBBC05"
-                            d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
-                        />
-                        <path
-                            fill="#EA4335"
-                            d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-                        />
+                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
                     </svg>
 
                     Continue with Google
@@ -225,7 +205,7 @@ export default function SignInPage() {
                 {/* Register Link */}
                 <div className="text-center mt-6">
 
-                    <p className="text-xs text-[#777b85]">
+                    <p className="text-xs text-[#777b85] dark:text-gray-400">
                         Don't have an account?{" "}
 
                         <Link

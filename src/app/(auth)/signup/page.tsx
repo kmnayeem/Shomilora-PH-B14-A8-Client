@@ -19,7 +19,7 @@ import {
     ArrowRight,
 } from "lucide-react";
 
-import { signUp } from "@/lib/auth-client";
+import { signIn, signUp } from "@/lib/auth-client";
 
 export default function SignUpPage() {
     const router = useRouter();
@@ -35,7 +35,7 @@ export default function SignUpPage() {
 
     // Signup handler
     const handleSubmit = async (
-        e: React.FormEvent<HTMLFormElement>
+        e: React.SyntheticEvent<HTMLFormElement>
     ) => {
         e.preventDefault();
 
@@ -54,10 +54,11 @@ export default function SignUpPage() {
             setIsLoading(true);
 
             const { data, error } = await signUp.email({
-                name,
                 email,
                 password,
-                ...(image.trim() ? { image: image.trim() } : {}),
+                name,
+                image: image.trim() || undefined,
+                callbackURL: "/dashboard",
             });
 
             if (error) {
@@ -79,25 +80,37 @@ export default function SignUpPage() {
         }
     };
 
+    // Google Signup Handler
+    const handleGoogleSignIn = async () => {
+        try {
+            await signIn.social({
+                provider: "google",
+                callbackURL: "/",
+            });
+        } catch (error) {
+            console.error("Google Login Error:", error);
+            toast.error("Failed to sign up with Google!");
+        }
+    };
+
     return (
-        <div className="min-h-screen flex items-center justify-center bg-[#f5f7f9] px-4 py-8">
+        <div className="min-h-screen flex items-center justify-center bg-[#f5f7f9] dark:bg-gray-950 px-4 py-8 transition-colors duration-300">
 
             {/* Main Card */}
-            <div className="w-full max-w-[448px] bg-white rounded-[24px] border border-[#e8eaed] shadow-[0_12px_30px_rgba(0,0,0,0.06)] px-7 py-8 sm:px-8">
+            <div className="w-full max-w-[448px] bg-white dark:bg-gray-900 rounded-[24px] border border-[#e8eaed] dark:border-gray-700 shadow-[0_12px_30px_rgba(0,0,0,0.06)] px-7 py-8 sm:px-8 transition-colors duration-300">
 
                 {/* Header */}
                 <div className="flex flex-col items-center text-center mb-7">
 
-                    {/* Logo */}
                     <div className="w-12 h-12 flex items-center justify-center rounded-2xl bg-[#0da88d] text-white shadow-md mb-3">
                         <HeartHandshake size={25} strokeWidth={2.2} />
                     </div>
 
-                    <h1 className="text-[28px] font-extrabold tracking-tight text-[#172033]">
+                    <h1 className="text-[28px] font-extrabold tracking-tight text-[#172033] dark:text-white">
                         Create Account
                     </h1>
 
-                    <p className="text-sm text-[#858891] mt-2">
+                    <p className="text-sm text-[#858891] dark:text-gray-400 mt-2">
                         Join the community and start driving social change
                     </p>
 
@@ -108,11 +121,11 @@ export default function SignUpPage() {
 
                     {/* Full Name */}
                     <div>
-                        <label className="block text-xs font-semibold text-[#252525] mb-1.5">
+                        <label className="block text-xs font-semibold text-[#252525] dark:text-gray-200 mb-1.5">
                             Full Name
                         </label>
 
-                        <div className="flex items-center h-[43px] px-3.5 border border-[#dfe3e8] rounded-xl bg-[#f8fafc] shadow-sm focus-within:border-[#0da88d] focus-within:ring-2 focus-within:ring-[#0da88d]/10 transition">
+                        <div className="flex items-center h-[43px] px-3.5 border border-[#dfe3e8] dark:border-gray-700 rounded-xl bg-[#f8fafc] dark:bg-gray-800 shadow-sm focus-within:border-[#0da88d] focus-within:ring-2 focus-within:ring-[#0da88d]/10 transition">
 
                             <User size={17} className="text-[#77808b] shrink-0" />
 
@@ -121,7 +134,7 @@ export default function SignUpPage() {
                                 name="name"
                                 placeholder="Tanvir Ahmed"
                                 required
-                                className="w-full h-full pl-3 bg-transparent outline-none text-sm text-[#252525] placeholder:text-[#999]"
+                                className="w-full h-full pl-3 bg-transparent outline-none text-sm text-[#252525] dark:text-white placeholder:text-[#999] dark:placeholder:text-gray-500"
                             />
 
                         </div>
@@ -129,11 +142,11 @@ export default function SignUpPage() {
 
                     {/* Email */}
                     <div>
-                        <label className="block text-xs font-semibold text-[#252525] mb-1.5">
+                        <label className="block text-xs font-semibold text-[#252525] dark:text-gray-200 mb-1.5">
                             Email Address
                         </label>
 
-                        <div className="flex items-center h-[43px] px-3.5 border border-[#dfe3e8] rounded-xl bg-[#f8fafc] shadow-sm focus-within:border-[#0da88d] focus-within:ring-2 focus-within:ring-[#0da88d]/10 transition">
+                        <div className="flex items-center h-[43px] px-3.5 border border-[#dfe3e8] dark:border-gray-700 rounded-xl bg-[#f8fafc] dark:bg-gray-800 shadow-sm focus-within:border-[#0da88d] focus-within:ring-2 focus-within:ring-[#0da88d]/10 transition">
 
                             <Mail size={17} className="text-[#77808b] shrink-0" />
 
@@ -142,7 +155,7 @@ export default function SignUpPage() {
                                 name="email"
                                 placeholder="name@example.com"
                                 required
-                                className="w-full h-full pl-3 bg-transparent outline-none text-sm text-[#252525] placeholder:text-[#999]"
+                                className="w-full h-full pl-3 bg-transparent outline-none text-sm text-[#252525] dark:text-white placeholder:text-[#999] dark:placeholder:text-gray-500"
                             />
 
                         </div>
@@ -150,11 +163,11 @@ export default function SignUpPage() {
 
                     {/* Profile Photo URL */}
                     <div>
-                        <label className="block text-xs font-semibold text-[#252525] mb-1.5">
+                        <label className="block text-xs font-semibold text-[#252525] dark:text-gray-200 mb-1.5">
                             Profile Photo URL
                         </label>
 
-                        <div className="flex items-center h-[43px] px-3.5 border border-[#dfe3e8] rounded-xl bg-[#f8fafc] shadow-sm focus-within:border-[#0da88d] focus-within:ring-2 focus-within:ring-[#0da88d]/10 transition">
+                        <div className="flex items-center h-[43px] px-3.5 border border-[#dfe3e8] dark:border-gray-700 rounded-xl bg-[#f8fafc] dark:bg-gray-800 shadow-sm focus-within:border-[#0da88d] focus-within:ring-2 focus-within:ring-[#0da88d]/10 transition">
 
                             <Image size={17} className="text-[#77808b] shrink-0" />
 
@@ -162,23 +175,23 @@ export default function SignUpPage() {
                                 type="url"
                                 name="image"
                                 placeholder="https://images.unsplash.com/..."
-                                className="w-full h-full pl-3 bg-transparent outline-none text-sm text-[#252525] placeholder:text-[#999]"
+                                className="w-full h-full pl-3 bg-transparent outline-none text-sm text-[#252525] dark:text-white placeholder:text-[#999] dark:placeholder:text-gray-500"
                             />
 
                         </div>
 
-                        <p className="text-[11px] text-[#858891] mt-1.5">
+                        <p className="text-[11px] text-[#858891] dark:text-gray-400 mt-1.5">
                             Optional: Leave empty for default avatar
                         </p>
                     </div>
 
                     {/* Password */}
                     <div>
-                        <label className="block text-xs font-semibold text-[#252525] mb-1.5">
+                        <label className="block text-xs font-semibold text-[#252525] dark:text-gray-200 mb-1.5">
                             Password
                         </label>
 
-                        <div className="flex items-center h-[43px] px-3.5 border border-[#dfe3e8] rounded-xl bg-[#f8fafc] shadow-sm focus-within:border-[#0da88d] focus-within:ring-2 focus-within:ring-[#0da88d]/10 transition">
+                        <div className="flex items-center h-[43px] px-3.5 border border-[#dfe3e8] dark:border-gray-700 rounded-xl bg-[#f8fafc] dark:bg-gray-800 shadow-sm focus-within:border-[#0da88d] focus-within:ring-2 focus-within:ring-[#0da88d]/10 transition">
 
                             <Lock size={17} className="text-[#77808b] shrink-0" />
 
@@ -190,13 +203,13 @@ export default function SignUpPage() {
                                 onChange={(e) => setPassword(e.target.value)}
                                 required
                                 minLength={8}
-                                className="w-full h-full pl-3 bg-transparent outline-none text-sm text-[#252525] placeholder:text-[#999]"
+                                className="w-full h-full pl-3 bg-transparent outline-none text-sm text-[#252525] dark:text-white placeholder:text-[#999] dark:placeholder:text-gray-500"
                             />
 
                             <button
                                 type="button"
                                 onClick={() => setShowPassword(!showPassword)}
-                                className="text-[#77808b] hover:text-[#333] transition"
+                                className="text-[#77808b] hover:text-[#333] dark:hover:text-white transition"
                                 aria-label={showPassword ? "Hide password" : "Show password"}
                             >
                                 {showPassword ? (
@@ -211,30 +224,18 @@ export default function SignUpPage() {
                         {/* Password Requirements */}
                         <div className="space-y-1.5 mt-3">
 
-                            <p className={`flex items-center gap-2 text-[11px] ${hasUppercase ? "text-[#0d998b]" : "text-[#858891]"}`}>
-                                {hasUppercase ? (
-                                    <Check size={13} />
-                                ) : (
-                                    <X size={13} />
-                                )}
+                            <p className={`flex items-center gap-2 text-[11px] ${hasUppercase ? "text-[#0d998b]" : "text-[#858891] dark:text-gray-400"}`}>
+                                {hasUppercase ? <Check size={13} /> : <X size={13} />}
                                 At least one uppercase letter (A-Z)
                             </p>
 
-                            <p className={`flex items-center gap-2 text-[11px] ${hasLowercase ? "text-[#0d998b]" : "text-[#858891]"}`}>
-                                {hasLowercase ? (
-                                    <Check size={13} />
-                                ) : (
-                                    <X size={13} />
-                                )}
+                            <p className={`flex items-center gap-2 text-[11px] ${hasLowercase ? "text-[#0d998b]" : "text-[#858891] dark:text-gray-400"}`}>
+                                {hasLowercase ? <Check size={13} /> : <X size={13} />}
                                 At least one lowercase letter (a-z)
                             </p>
 
-                            <p className={`flex items-center gap-2 text-[11px] ${hasMinLength ? "text-[#0d998b]" : "text-[#858891]"}`}>
-                                {hasMinLength ? (
-                                    <Check size={13} />
-                                ) : (
-                                    <X size={13} />
-                                )}
+                            <p className={`flex items-center gap-2 text-[11px] ${hasMinLength ? "text-[#0d998b]" : "text-[#858891] dark:text-gray-400"}`}>
+                                {hasMinLength ? <Check size={13} /> : <X size={13} />}
                                 Minimum 8 characters length
                             </p>
 
@@ -254,10 +255,44 @@ export default function SignUpPage() {
 
                 </form>
 
+                {/* OR Separator */}
+                <div className="w-full flex items-center gap-3 my-5">
+
+                    <div className="flex-1 h-px bg-[#e0e7e0] dark:bg-gray-700" />
+
+                    <span className="text-xs font-medium text-[#89928a] dark:text-gray-400">
+                        OR
+                    </span>
+
+                    <div className="flex-1 h-px bg-[#e0e7e0] dark:bg-gray-700" />
+
+                </div>
+
+                {/* Google Signup Button */}
+                <button
+                    type="button"
+                    onClick={handleGoogleSignIn}
+                    className="w-full h-[44px] flex items-center justify-center gap-2 rounded-xl border border-[#dfe3e8] dark:border-gray-700 bg-white dark:bg-gray-800 hover:bg-[#f8fafc] dark:hover:bg-gray-700 text-[#252525] dark:text-white font-semibold text-sm shadow-sm transition duration-200"
+                >
+
+                    <svg
+                        className="w-4 h-4 shrink-0"
+                        viewBox="0 0 24 24"
+                    >
+                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                    </svg>
+
+                    Continue with Google
+
+                </button>
+
                 {/* Login Link */}
                 <div className="text-center mt-6">
 
-                    <p className="text-xs text-[#777b85]">
+                    <p className="text-xs text-[#777b85] dark:text-gray-400">
                         Already have an account?{" "}
 
                         <Link
@@ -266,6 +301,7 @@ export default function SignUpPage() {
                         >
                             Login here
                         </Link>
+
                     </p>
 
                 </div>
